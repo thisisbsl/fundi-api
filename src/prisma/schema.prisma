@@ -1,0 +1,334 @@
+// Fundi Platform — Prisma Schema v2.0
+// Run: npx prisma migrate dev --name init
+
+generator client {
+provider = "prisma-client-js"
+}
+
+datasource db {
+provider = "postgresql"
+url = env("DATABASE_URL")
+}
+
+// ── ENUMS ─────────────────────────────────────────
+enum Role {
+  CUSTOMER
+  WORKER
+  ADMIN
+  AGGREGATOR
+}
+
+enum TradeCategory {
+  ELECTRICIAN
+  PLUMBER
+  AC_TECHNICIAN
+  PAINTER
+  GENERATOR_REPAIRER
+  CARPENTER
+  TILER
+  INTERIOR_DESIGNER
+}
+
+enum WorkerStatus {
+  PENDING     // awaiting admin review
+  PROBATION   // first 3 jobs monitored
+  ACTIVE      // full standing
+  SUSPENDED   // flagged or banned
+}
+
+enum JobPricingType {
+  FIXED       // worker quotes a price upfront
+  ASSESSMENT  // unknown fault — inspection required first
+}
+
+enum JobStatus {
+  OPEN          // accepting quotes
+  QUOTED        // at least one quote received
+  ACCEPTED      // customer accepted a quote, awaiting escrow
+  IN_ASSESSMENT // assessment job: worker on site diagnosing
+  IN_PROGRESS   // escrow funded, work underway
+  COMPLETED     // worker marked done, awaiting customer confirm
+  CONFIRMED     // customer confirmed — triggers payout
+  CANCELLED     // cancelled by either party
+  DISPUTED      // escalated to Fundi admin
+}
+
+enum MaterialsHandling {
+  CUSTOMER_PROVIDES  // customer buys all materials
+  WORKER_SOURCES     // worker buys, provides receipts
+}
+
+enum QuoteStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  WITHDRAWN
+}
+
+enum PaymentType {
+  ASSESSMENT_FEE   // paid upfront for assessment jobs
+  SERVICE_FEE      // main escrow payment
+  AMENDMENT_TOP_UP // extra amount from accepted amendment
+}
+
+enum PaymentStatus {
+  PENDING
+  ASSESSMENT_FEE_HELD // assessment fee in escrow
+  IN_ESCROW           // service fee in escrow
+  RELEASED            // paid out to worker
+  REFUNDED
+  FAILED
+}
+
+enum AssessmentReportStatus {
+  PENDING      // submitted, awaiting customer response
+  ACCEPTED     // customer confirmed diagnosis, paid balance
+  DECLINED     // customer walked away
+  DISPUTED     // customer disputes diagnosis
+  CANNOT_REPAIR // worker flagged as beyond repair
+}
+
+enum AmendmentStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  DISPUTED
+}
+
+enum AggregatorTier {
+  STREET
+  LGA
+  STATE
+}
+
+enum NotificationType {
+  NEW_QUOTE
+  QUOTE_ACCEPTED
+  QUOTE_DECLINED
+  JOB_ACCEPTED
+  ESCROW_FUNDED
+  JOB_COMPLETED
+  JOB_CONFIRMED
+  PAYMENT_RELEASED
+  ASSESSMENT_REPORT_SUBMITTED
+  ASSESSMENT_REPORT_ACCEPTED
+  AMENDMENT_REQUESTED
+  AMENDMENT_ACCEPTED
+  AMENDMENT_DECLINED
+  NIN_VERIFIED
+  ACCOUNT_APPROVED
+  ACCOUNT_SUSPENDED
+  NEW_REVIEW
+}
+
+// ── MODELS ────────────────────────────────────────
+model User {
+  id           String    @id @default(uuid())
+  email        String?   @unique
+  phone        String    @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  avatarUrl    String?
+  role         Role      @default(CUSTOMER)
+  isVerified   Boolean   @default(false)
+  isActive     Boolean   @default(true)
+  pushToken    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  // Relations
+  workerProfile  WorkerProfile?
+  aggregator     Aggregator?
+  jobsAsCustomer Job[]          @relation("CustomerJobs")
+  notifications  Notification[]
+  reviews        Review[]
+}
+
+model WorkerProfile {
+  id                    String        @id @default(uuid())
+  userId                String        @unique
+  nin                   String        // AES-256 encrypted
+  ninVerified           Boolean       @default(false)
+  tradeCategory         TradeCategory
+  bio                   String?
+  yearsExperience       Int?
+  portfolioPhotos       String[]      // Cloudinary URLs
+  status                WorkerStatus  @default(PENDING)
+  isAvailable           Boolean       @default(false)
+  latitude              Float?
+  longitude             Float?
+  lga                   String?
+  state                 String?
+  avgRating             Float         @default(0)
+  totalJobs             Int           @default(0)
+  isPro                 Boolean       @default(false)
+  paystackRecipientCode String?
+  aggregatorId          String?
+  createdAt             DateTime      @default(now())
+  // Relations
+  user        User        @relation(fields: [userId], references: [id])
+  aggregator  Aggregator? @relation(fields: [aggregatorId], references: [id])
+  jobs        Job[]       @relation("WorkerJobs")
+  quotes      Quote[]
+  reviews     Review[]
+  @@index([latitude, longitude])
+  @@index([tradeCategory, isAvailable, status])
+}
+
+model Job {
+  id                      String             @id @default(uuid())
+  customerId              String
+  workerId                String?
+  title                   String
+  description             String
+  category                TradeCategory
+  pricingType             JobPricingType     @default(FIXED)
+  status                  JobStatus          @default(OPEN)
+  materialsHandling       MaterialsHandling
+  latitude                Float
+  longitude               Float
+  address                 String
+  photos                  String[]           // symptom photos
+  assessmentFeeKobo       Int?               // null if pricingType = FIXED
+  assessmentFeePaidAt     DateTime?          // gates worker notification
+  assessmentFeeReleasedAt DateTime?          // paid to worker after visit
+  communicationUnlocked   Boolean            @default(false)
+  amendmentCount          Int                @default(0)
+  scheduledFor            DateTime?
+  completedAt             DateTime?
+  confirmedAt             DateTime?
+  expiresAt               DateTime
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+  // Relations
+  customer         User              @relation("CustomerJobs", fields: [customerId], references: [id])
+  worker           WorkerProfile?    @relation("WorkerJobs", fields: [workerId], references: [id])
+  quotes           Quote[]
+  payment          Payment[]
+  review           Review?
+  assessmentReport AssessmentReport?
+  amendment        JobAmendment?
+  @@index([latitude, longitude])
+  @@index([customerId, status])
+  @@index([workerId, status])
+  @@index([category, status])
+}
+
+model Quote {
+  id                String            @id @default(uuid())
+  jobId             String
+  workerId          String
+  serviceFee        Int               // in kobo
+  materialsEstimate Int?              // in kobo, if WORKER_SOURCES
+  materialsHandling MaterialsHandling
+  estimatedDuration String?
+  note              String?
+  status            QuoteStatus       @default(PENDING)
+  createdAt         DateTime          @default(now())
+  job    Job           @relation(fields: [jobId], references: [id])
+  worker WorkerProfile @relation(fields: [workerId], references: [id])
+  @@unique([jobId, workerId]) // one quote per worker per job
+  @@index([jobId, status])
+}
+
+model AssessmentReport {
+  id                   String                  @id @default(uuid())
+  jobId                String                  @unique
+  workerId             String
+  faultDescription    String
+  labourCost           Int                     // in kobo
+  partsEstimate        Int?                    // in kobo
+  totalQuote           Int                     // in kobo
+  balanceDue           Int                     // totalQuote - assessmentFeeKobo
+  photoEvidence        String[]                // Cloudinary URLs
+  materialsHandling    MaterialsHandling
+  cannotRepair         Boolean                 @default(false)
+  status               AssessmentReportStatus  @default(PENDING)
+  workerSubmittedAt    DateTime                @default(now())
+  customerRespondedAt  DateTime?
+  expiresAt            DateTime                // 24hr customer response window
+  job    Job           @relation(fields: [jobId], references: [id])
+  worker WorkerProfile @relation(fields: [workerId], references: [id])
+}
+
+model JobAmendment {
+  id                   String           @id @default(uuid())
+  jobId                String           @unique // enforces max 1 per job
+  workerId             String
+  reason               String
+  originalAmount       Int              // in kobo
+  amendedAmount        Int              // in kobo
+  difference           Int              // amendedAmount - originalAmount
+  photoEvidence        String[]         // Cloudinary URLs — new fault photos
+  status               AmendmentStatus  @default(PENDING)
+  adminFlagged         Boolean          @default(false)
+  workerSubmittedAt    DateTime         @default(now())
+  customerRespondedAt  DateTime?
+  job    Job           @relation(fields: [jobId], references: [id])
+  worker WorkerProfile @relation(fields: [workerId], references: [id])
+}
+
+model Payment {
+  id                  String         @id @default(uuid())
+  jobId               String
+  customerId          String
+  workerId            String
+  paymentType         PaymentType
+  amount              Int            // in kobo
+  commissionRate      Float          // 0 for ASSESSMENT_FEE
+  commissionAmount    Int            // in kobo
+  workerPayout        Int            // amount - commissionAmount
+  paystackRef         String         @unique
+  paystackTransferId  String?
+  status              PaymentStatus  @default(PENDING)
+  paidAt              DateTime?
+  releasedAt          DateTime?
+  job Job @relation(fields: [jobId], references: [id])
+  @@index([jobId, paymentType])
+  @@index([customerId])
+  @@index([workerId])
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  jobId      String   @unique
+  reviewerId String
+  workerId   String
+  rating     Int      // 1–5 only, enforced via DTO @Min(1) @Max(5)
+  comment    String?
+  isFlagged  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  job      Job           @relation(fields: [jobId], references: [id])
+  reviewer User          @relation(fields: [reviewerId], references: [id])
+  worker   WorkerProfile @relation(fields: [workerId], references: [id])
+  @@index([workerId])
+}
+
+model Aggregator {
+  id                    String         @id @default(uuid())
+  userId                String         @unique
+  zone                  String
+  tier                  AggregatorTier
+  commissionRate        Float          // e.g. 0.04
+  totalWorkers          Int            @default(0)
+  totalEarned           Int            @default(0) // lifetime, in kobo
+  isActive              Boolean        @default(true)
+  paystackRecipientCode String?
+  createdAt             DateTime       @default(now())
+  user    User            @relation(fields: [userId], references: [id])
+  workers WorkerProfile[]
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  body      String
+  data      Json?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id])
+  @@index([userId, isRead])
+  @@index([userId, createdAt])
+}
