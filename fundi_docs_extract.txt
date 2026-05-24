@@ -1,0 +1,2135 @@
+
+### Fundi_Documentation_Part1.docx
+0001: NoStyle: FUNDI
+0002: NoStyle: Your Trusted Hands, On Demand
+0004: NoStyle: FULL PRODUCT DOCUMENTATION · VERSION 1.0 · PART 1 OF 3
+0006: NoStyle: Fundi Technologies Limited · Lagos, Nigeria · 2026
+0007: NoStyle: CONFIDENTIAL — For Authorised Personnel Only
+0009: NoStyle: Intended Audience: Advisors · CEO · Product Strategist · Frontend Engineers · Backend Engineers · Systems Designers · Design Reviewers · Staff Engineers · Security Reviewers · QA Engineers · Performance Engineers · Technical Writers · DevOps Engineers
+0011: NoStyle: PART 1 COVERS: Executive Summary · The Problem · The Solution · Complete Problem & Solution Registry (P-001 through P-023)
+0013: NoStyle: CONTENTS — PART 1 OF 3
+0014: Heading 1: What This Document Contains
+0015: NoStyle: This is Part 1 of the Fundi Full Product Documentation. It contains Sections 01 through 04 — the Executive Summary, the full Problem statement, the complete Solution design, and the authoritative Problem & Solution Registry covering all 23 identified problems with their solutions and implementation references.
+0017: NoStyle: Part 2 covers: User Types & Roles · Worker Verification · Onboarding Channels · Area Aggregator Model · New Worker Advantage System · Quote Window & Urgency System · Multi-Skill Worker System · Trade Categories & Keyword Search.
+0019: NoStyle: Part 3 covers: Retention & Anti-Disintermediation · Payment Architecture · Monetisation Model · Competitive Moat · Data Models · API Architecture · Background Jobs · Security · Performance · QA · DevOps · Legal & Compliance · Go-To-Market · Feature Roadmap · Open Questions · Acquisition Potential · Vision.
+0022: NoStyle: SECTION 01
+0023: Heading 1: Executive Summary
+0024: NoStyle: Fundi is a two-sided service marketplace that connects verified skilled tradespeople with homeowners, businesses, and property managers across Nigeria who need their services. Like Bolt which owns no cars and Jumia which holds no products, Fundi owns no tools, employs no workers, and holds no inventory. Fundi is pure infrastructure — a trust layer, a matching engine, and a payment system — sitting between the people who need skilled work done and the people who do it.
+0026: NoStyle: "Fundi" is a Swahili and widely understood pan-African term meaning a skilled craftsman or expert. The name is simple, memorable, and carries immediate cultural resonance in the market it serves.
+0028: NoStyle: Core Mission: To formalise Nigeria's informal skilled labour economy by giving millions of tradespeople a verified professional identity and giving millions of Nigerians a safe, reliable, and accountable way to hire them.
+0031: NoStyle: SECTION 02
+0032: Heading 1: The Problem
+0033: NoStyle: Nigeria has an estimated 10–15 million informal skilled tradespeople operating with no digital presence, no verifiable reputation, and no reliable pipeline of customers. On the other side, millions of homeowners and businesses struggle daily to find trustworthy workers — relying entirely on word of mouth, which consistently fails them. The problems exist on both sides of this market simultaneously and are deeply structural.
+0035: Heading 2: 2.1 Customer-Side Problems
+0036: List Paragraph: Finding a reliable electrician, plumber, or AC repairer relies almost entirely on personal referrals. No network means no access to vetted workers.
+0037: List Paragraph: Unverified workers entering homes carry real safety risks — no identity confirmation, no background check, no accountability.
+0038: List Paragraph: Pricing is completely opaque. Customers cannot evaluate whether a quote is fair before accepting it.
+0039: List Paragraph: Workers frequently collect deposits then disappear, deliver poor work, or become unreachable. No financial recourse exists.
+0040: List Paragraph: There is no review or rating system accessible before hiring. A worker who defrauded one customer starts completely fresh with the next.
+0041: List Paragraph: For approximately 40% of repair requests — a faulty AC, a malfunctioning generator, a water heater conducting electricity — the customer cannot describe the problem precisely because they do not know what is wrong. Standard quote-based flows fail entirely for this category.
+0042: List Paragraph: Customers do not use formal trade category names. Nobody says "appliance repairer." They say "the person who fixes fridges" or "my freezer don spoil." Search systems built on formal categories fail these users completely.
+0044: Heading 2: 2.2 Worker-Side Problems
+0045: List Paragraph: Skilled tradespeople depend entirely on word of mouth for job acquisition. In slow periods they earn nothing despite being fully available.
+0046: List Paragraph: They have no digital presence, no portfolio, and no way to prove their track record to new customers they have never met.
+0047: List Paragraph: They have no access to formal financial services — no verifiable income record, no credit history, no path to loans or insurance despite sometimes earning significant monthly income.
+0048: List Paragraph: Payment disputes and non-payment after job completion are common. Workers have no platform protection or legal recourse.
+0049: List Paragraph: Workers with multiple skills — an electrician who also repairs generators, a carpenter who also tiles — have no way to communicate or monetise their full range of abilities.
+0050: List Paragraph: New workers joining any platform face a structural cold start barrier. Without ratings, getting a first job is harder. Without a first job, there are no ratings. Many talented workers give up before breaking through this barrier — the same psychological obstacle that stops Nigerian freelancers from joining Upwork or Freelancer.com.
+0052: Heading 2: 2.3 Platform & Operational Problems
+0053: List Paragraph: Before organic customer demand builds, verified workers sit idle during the pre-launch period. Workers who experience a long empty period mentally abandon the platform before it ever produces value for them — destroying the supply side before demand arrives.
+0054: List Paragraph: After a customer trusts a specific worker found through Fundi, both parties are financially incentivised to cut Fundi out of future jobs. In Nigeria this is amplified by deep loyalty culture — when something works, Nigerians stick with it.
+0055: List Paragraph: At scale, a serious incident involving a worker — theft, assault, property damage — is inevitable. Without a pre-built crisis response architecture, the first incident will permanently damage brand trust.
+0056: List Paragraph: Human portfolio review as an upfront gate works at 1,000 worker registrations and collapses at 10,000, becoming a permanent bottleneck on supply growth.
+0057: List Paragraph: Treating workers purely as supply without giving them a reason to feel loyalty to Fundi means high-performing workers are the first to be poached by any competitor offering a marginally lower commission rate.
+0058: List Paragraph: Dispute resolution described only as "Fundi mediates before release" is a placeholder, not an architecture. Poorly handled public disputes destroy trust on both sides of the marketplace simultaneously.
+0059: List Paragraph: All current revenue is reactive — jobs only happen when something breaks. A platform whose revenue depends entirely on things going wrong is fragile and has high repeat customer acquisition costs.
+0060: List Paragraph: A worker whose reputation exists only inside the app has limited personal motivation to protect and grow it. Portable reputation creates stronger loyalty and free brand marketing.
+0061: List Paragraph: Treating all of Lagos as a single market ignores significant variation in pricing norms, customer expectations, and worker density across LGAs.
+0062: List Paragraph: Business accounts described as a feature list do not solve a genuine organisational pain point. A facility manager needs audit trails, consolidated invoices, and SLA guarantees — not just a bulk posting tool.
+0064: NoStyle: SECTION 03
+0065: Heading 1: The Solution — How Fundi Works
+0066: Heading 2: 3.1 Platform Model
+0067: NoStyle: Fundi operates as a trust, matching, and payment infrastructure layer. It does not employ workers, set prices, or own physical assets. Its value is entirely in the systems it provides: identity verification, reputation infrastructure, escrow payments, job matching, proactive scheduling, dispute resolution, and multi-channel communication across all levels of digital literacy.
+0069: NoStyle: The platform serves four user types: Customers (those who post jobs and pay), Workers (verified tradespeople who complete jobs), Aggregators (community-based worker recruiters), and Administrators (Fundi internal operations team).
+0071: Heading 2: 3.2 Standard Job Flow — Fixed Price Jobs
+0072: NoStyle: This flow covers jobs where the customer knows what work is needed and the worker can quote a price before attending.
+0074: List Paragraph: Customer registers, selects their required trade category using keyword search or category browse, describes the job in their own words with photos, sets their location, declares materials handling preference (customer provides or worker sources), and chooses job urgency level.
+0075: List Paragraph: The system matches the job to nearby verified workers in the relevant trade category and sends notifications via each worker's preferred channel — push notification, WhatsApp message, or SMS — depending on their device type and onboarding method.
+0076: List Paragraph: Interested workers submit quotes specifying their service fee, materials handling confirmation, estimated duration, and an optional note to the customer. Multiple workers may quote simultaneously during the open quote window.
+0077: List Paragraph: The customer reviews all quotes alongside full worker profiles — verified status, ratings, reviews, completed job count, trade badges, and whether the worker is responding in their primary trade or secondary capacity. The customer selects their preferred worker.
+0078: List Paragraph: Immediately upon quote acceptance, the customer pays the agreed service fee into Fundi escrow via the licensed payment processor. The job does not progress and the worker is not instructed to attend until payment confirmation is received from the processor.
+0079: List Paragraph: The worker is notified that escrow is funded and the job is active. Communication is unlocked — both parties can now contact each other via a Direct Call button or WhatsApp button within the active job screen.
+0080: List Paragraph: The worker completes the job and marks it done in the app, uploading at least one completion photo as evidence.
+0081: List Paragraph: The customer receives a notification prompting them to confirm completion or raise a dispute. On confirmation, Fundi releases payment minus commission. If the customer does not respond within 48 hours, an auto-confirm queue job fires and payment is released automatically — protecting workers from unresponsive customers.
+0082: List Paragraph: Both parties rate each other. The worker's reputation score updates in real time.
+0084: Heading 2: 3.3 Assessment Job Flow — Unknown Fault Jobs
+0085: NoStyle: Why This Exists: Approximately 40% of all repair requests involve a customer who knows something is broken but not what. A customer's AC is not cooling. Their water heater conducts electricity when touched. Their generator will not start. Standard quoting is impossible because neither party knows what the fault is or what the fix will cost. No other Nigerian platform addresses this category. It is one of Fundi's primary competitive moats.
+0087: List Paragraph: Customer selects "Assessment Job" pricing type when creating the job. The system displays the flat platform-set Assessment Fee for the selected trade — for example ₦3,500 for an AC Technician. Customer describes symptoms and uploads photos or a short video. Customer pays the Assessment Fee into escrow immediately. Workers are only notified after this payment is confirmed.
+0088: List Paragraph: A worker accepts the assessment visit — this is acceptance of a paid site inspection, not a quote for a repair.
+0089: List Paragraph: The worker travels to the customer's location, inspects the appliance or property, and diagnoses the fault. Inside the app, the worker submits a formal Assessment Report containing: written fault description, itemised cost breakdown separating labour from parts, photo evidence of the diagnosed fault, materials handling declaration, and estimated repair duration. If the appliance is beyond repair, the worker flags it as CANNOT_REPAIR.
+0090: List Paragraph: The Assessment Fee is released to the worker at the point of report submission — compensating their time and travel regardless of what the customer decides next. This is unconditional.
+0091: List Paragraph: The customer has a 24-hour window to review the full report. Three options are presented: Accept and pay the balance (job continues as a standard fixed job from this point), Decline and walk away (worker keeps Assessment Fee, job closes cleanly), or Dispute the diagnosis (escalates to Fundi admin for mediation).
+0092: List Paragraph: If the customer accepts, they pay the balance — the total quote minus the Assessment Fee already paid — into escrow. The repair proceeds.
+0093: List Paragraph: If the worker discovers a deeper fault during the repair, they may raise one Price Amendment, providing written reason and photo evidence of the new fault. The customer must explicitly accept this amendment before any additional payment is taken. A worker who attempts a second amendment on the same job triggers an automatic admin review flag on their account. Only one amendment is permitted per job under any circumstances.
+0094: List Paragraph: Job completion, customer confirmation, and payout follow the standard fixed job flow.
+0096: Heading 2: 3.4 Materials Handling Declaration
+0097: NoStyle: Every quote — whether for a fixed job or an assessment job — requires the worker to make a mandatory materials handling declaration before submission. This step cannot be skipped.
+0099: List Paragraph: CUSTOMER PROVIDES MATERIALS — the worker quotes for labour only. The customer purchases all required materials independently before or during the job.
+0100: List Paragraph: WORKER SOURCES MATERIALS — the worker provides an itemised estimate for materials in addition to their labour fee. The worker must upload purchase receipts for all materials bought on the customer's behalf. Commission applies only to the labour portion of the fee.
+0102: NoStyle: Both parties must confirm their materials handling agreement inside the app before escrow is funded. This mutual confirmation is timestamped and stored permanently as the authoritative record of what was agreed. It eliminates the single most common source of post-job payment disputes in the Nigerian informal labour market.
+0104: Heading 2: 3.5 Proactive Scheduling & Maintenance History
+0105: NoStyle: After every completed job, the customer is prompted to pre-book their next service: "Adewale just serviced your AC. Schedule the next service in 3 months?" One tap confirms the pre-booking. The system triggers the job automatically when the scheduled date arrives. Zero repeat acquisition cost. No competitor can intercept that booking once it is scheduled.
+0107: NoStyle: Every completed job also contributes to the customer's Property Maintenance History — a timestamped, documented record of all work done on their property, who did it, what it cost, and photo evidence of completion. This log is downloadable, shareable with insurers, and useful when selling the property. It creates a meaningful switching cost: a customer who leaves Fundi loses their entire maintenance record.
+0109: Heading 2: 3.6 Proactive B2B — Seeding Supply Before Consumer Launch
+0110: NoStyle: Fundi does not launch publicly to consumers until worker supply is sufficiently stocked and response speed is demonstrably fast. In the pre-launch period, Fundi's sales team approaches property management companies and estate managers in key Lagos zones — Lekki Phase 1, Ikeja GRA, VGC, Banana Island. A single estate manager represents 50–200 predictable, recurring maintenance jobs per month. Signing 10 such organisations before public launch creates a guaranteed job pipeline that keeps early workers active and earning during the critical first weeks when organic consumer demand is still building.
+0112: NoStyle: The first month is offered free of platform commission as a customer acquisition cost that is entirely justified. Property developers completing building handovers and home insurance companies with maintenance obligations are additional pre-launch B2B targets.
+0114: NoStyle: IMPORTANT: The platform does not open for public consumer job posting until the worker response speed metric passes a defined threshold — no early customer should post a job and wait more than a few hours for a quote. Premature consumer launch destroys customer trust before the supply side is ready.
+0116: NoStyle: SECTION 04
+0117: Heading 1: Complete Problem & Solution Registry
+0118: NoStyle: Every identified problem across user experience, platform operations, business model, crisis management, and long-term sustainability is documented here. This registry is the authoritative source of truth for all product and engineering decisions. Any feature ambiguity or scope question should be resolved by consulting this section first.
+0120: NoStyle: Severity levels — CRITICAL: platform fails without solving this. HIGH: significant user drop-off or trust damage if unsolved. MEDIUM: real problem with meaningful impact, solvable in defined phases.
+0123: NoStyle: P-001 Cannot find a trustworthy skilled worker [CRITICAL] Affects: Customer
+0124: NoStyle: THE PROBLEM: Finding a plumber, electrician, or AC repairer in Nigeria relies entirely on personal referrals. No referral network means no access to vetted workers. Strangers entering homes with zero accountability is a documented safety concern across all Nigerian urban markets.
+0125: NoStyle: THE SOLUTION: NIN identity verification via NIMC government API with automated liveness face-match check against the NIN photo on record. Mandatory portfolio evidence upload reviewed by Fundi moderation team. Probationary period on first 3 jobs with weighted customer feedback. Persistent rating history and named public reviews that cannot be deleted or transferred off the platform.
+0126: NoStyle: IMPLEMENTATION: worker_profiles.ninVerified, worker_profiles.status (PENDING → PROBATION → ACTIVE), reviews table, avgRating auto-calculation after each review
+0127: NoStyle: P-002 Worker takes deposit and disappears or delivers poor work [CRITICAL] Affects: Customer
+0128: NoStyle: THE PROBLEM: Workers collect upfront payment then disappear, do substandard work, or become unreachable. The customer has no financial recourse and no formal documentation of any agreement they can use to seek redress.
+0129: NoStyle: THE SOLUTION: Full escrow model via licensed payment processor. Customer pays into escrow after quote acceptance. Worker is paid ONLY after the customer explicitly confirms satisfactory completion. 48-hour auto-confirm protects workers from unresponsive customers. At least one completion photo required from the worker as evidence. Dispute process available before confirmation if customer is not satisfied.
+0130: NoStyle: IMPLEMENTATION: payments.status = IN_ESCROW → RELEASED, jobs.auto-confirm queue (48hr delay), jobs.confirmedAt triggers payout, completion photo upload required before worker can mark done
+0131: NoStyle: P-003 No pricing transparency — customers exploited by information asymmetry [HIGH] Affects: Customer
+0132: NoStyle: THE PROBLEM: Pricing for skilled labour in Nigeria is completely opaque. Customers have no benchmark to evaluate whether a quote is fair or extortionate. Workers routinely exploit this gap, especially with customers who appear wealthy or are unfamiliar with trade pricing.
+0133: NoStyle: THE SOLUTION: Competitive multi-quote model creates natural market pricing through worker competition. LGA-Level Pricing Intelligence Layer surfaces contextual benchmarks to customers at the exact moment they review quotes — "The average electrician job in Lekki costs ₦25,000–₦60,000. Your quote of ₦35,000 is within normal range for this area." This converts Fundi's accumulated transaction data into a live trust signal at the most critical customer decision moment.
+0134: NoStyle: IMPLEMENTATION: QuotesModule multi-quote per job, analytics_aggregates table (avg price by category + LGA + job type), pricing_intelligence component on quote review screen
+0135: NoStyle: P-004 Materials cost ambiguity causes post-job payment disputes [HIGH] Affects: Customer + Worker
+0136: NoStyle: THE PROBLEM: Ambiguity around who purchases materials causes the most common post-job dispute in Nigerian informal labour. Workers inflate costs. Customers refuse to reimburse what they did not explicitly agree to. Both sides argue with no documentation to resolve it.
+0137: NoStyle: THE SOLUTION: Mandatory materials declaration step in every quote. Worker must select CUSTOMER_PROVIDES or WORKER_SOURCES before submission is accepted. Customer confirms the same selection before escrow is funded. Both confirmations are timestamped and stored permanently as binding records. If worker sources materials, purchase receipts must be uploaded. Neither party can later claim ignorance of the agreed arrangement.
+0138: NoStyle: IMPLEMENTATION: quotes.materialsHandling (CUSTOMER_PROVIDES | WORKER_SOURCES), mutual in-app confirmation enforced before payment unlocks, receipt_uploads table linked to job
+0139: NoStyle: P-005 Unknown fault jobs — impossible to price before inspection (Assessment Jobs) [CRITICAL] Affects: Customer + Worker
+0140: NoStyle: THE PROBLEM: Approximately 40% of all repair requests involve a customer who knows something is broken but not what. AC not cooling, water heater conducting electricity, generator will not start. Standard quote-based flows are completely useless — neither party can agree a price without a site visit. No Nigerian platform has solved this.
+0141: NoStyle: THE SOLUTION: Two-phase Assessment Job flow. Customer pays a flat trade-specific Assessment Fee upfront before any worker is notified. Worker visits, inspects, submits formal in-app Assessment Report with written diagnosis, itemised cost breakdown, and photo evidence. Assessment Fee released to worker unconditionally upon report submission. Customer has 24 hours to accept and pay the balance, decline and walk away, or dispute the diagnosis. One price amendment permitted mid-repair with mandatory photo evidence. Second amendment attempt auto-flags worker for admin review.
+0142: NoStyle: IMPLEMENTATION: jobs.pricingType (FIXED | ASSESSMENT), assessment_reports table (unique on jobId), job_amendments table (unique on jobId — enforces max 1), jobs.assessmentFeeKobo, jobs.assessmentFeePaidAt
+0143: NoStyle: P-006 Worker overcommits — quotes while already mid-job on another booking [HIGH] Affects: Customer
+0144: NoStyle: THE PROBLEM: A worker currently mid-job with one customer quotes and accepts another job they cannot actually attend. Customer 2 waits, the worker does not show, and trust in the platform is destroyed. The second customer churns.
+0145: NoStyle: THE SOLUTION: Hard server-side lock enforced at the API layer. QuotesService checks for any active job with status ACCEPTED, IN_ASSESSMENT, or IN_PROGRESS before allowing a new quote submission. Returns HTTP 409 Conflict if an active job is found. The mobile app simultaneously disables the quote button with contextual messaging. Lock releases automatically when the current job reaches CONFIRMED or CANCELLED status. Both server-side and client-side layers enforce this — the server guard cannot be bypassed from the client.
+0146: NoStyle: IMPLEMENTATION: QuotesService.createQuote() activeJob pre-check, HTTP 409 ConflictException, worker app quote button disabled state, active job banner shown on browse screen
+0147: NoStyle: P-007 No communication channel after acceptance without sharing private numbers [HIGH] Affects: Customer + Worker
+0148: NoStyle: THE PROBLEM: After quote acceptance, the worker needs directions and the customer needs an ETA. They have no way to communicate without exchanging personal phone numbers, which permanently moves the relationship off-platform and enables all future bookings to bypass Fundi entirely.
+0149: NoStyle: THE SOLUTION: Communication unlock triggered automatically when service fee escrow is funded. MVP phase: Direct Call button (tel: link) and WhatsApp button (wa.me link) revealed in the active job screen. WhatsApp specifically solves a documented Nigerian pain point — many users have active data bundles but no airtime, and WhatsApp voice calls use approximately 0.5MB per minute making them free in practice for data subscribers. Phase 2: Twilio number masking proxy where neither party sees the other's real number and calls route through a Fundi proxy number that expires when the job closes. Call logs retained for dispute evidence.
+0150: NoStyle: IMPLEMENTATION: jobs.communicationUnlocked = true (set by onEscrowFunded event), contact buttons conditionally rendered in app, Phase 2: Twilio Proxy API per-job session
+0151: NoStyle: P-008 Digitally illiterate workers cannot be onboarded via a standard app [CRITICAL] Affects: Worker — Supply Side
+0152: NoStyle: THE PROBLEM: Millions of skilled Nigerian tradespeople use smartphones primarily for WhatsApp and calls. Many do not have smartphones at all. An app-only onboarding strategy addresses only 20–30% of the total addressable worker supply. Without solving the supply side comprehensively, the platform has nothing to offer customers.
+0153: NoStyle: THE SOLUTION: Four parallel onboarding channels: (1) Full app registration for tech-savvy workers — NIN verification, portfolio upload, bank setup. (2) WhatsApp Bot — complete registration via conversational chat with no app download, NIN verified in real time via API, portfolio photos sent as WhatsApp attachments. After registration, WhatsApp continues as the worker's primary interface. (3) SMS and USSD — works on any phone including button phones with no data required; job alerts as SMS, quotes submitted by replying "QUOTE 28000" to a shortcode, deadline guard rejects late submissions with informative SMS response. (4) Area Aggregator physical onboarding — aggregators sit with workers, complete the process alongside them, and vouch for them.
+0154: NoStyle: IMPLEMENTATION: WhatsAppModule (Redis-backed session state machine), Africa's Talking SMS API two-way shortcode integration, USSD menu builder, AggregatorsModule physical onboarding support, SMS parser service
+0155: NoStyle: P-009 New workers face cold start barrier — cannot get first job without ratings [CRITICAL] Affects: Worker — Retention
+0156: NoStyle: THE PROBLEM: New workers joining the platform are structurally disadvantaged against established workers with ratings and review history. If they do not get a job in their first 3 days, they conclude the platform does not work for them and leave permanently — taking all their future productivity and community referrals with them. This is the exact psychological barrier that stops talented Nigerian freelancers from registering on Upwork or Freelancer.com — they know established workers will always be selected first.
+0157: NoStyle: THE SOLUTION: New Worker Advantage System activating immediately upon account approval: (1) "New on Fundi" badge — reframes newness as hunger and eagerness; Nigerian customers understand this as "this worker will try harder for their first review" and often prefer it. (2) Hidden algorithmic ranking boost for 3 days — new workers ranked above dormant established workers in search results and notification dispatch order. (3) Warm Introduction System — for any job live 30 minutes with no accepted quote, the system sends the customer a direct in-app message introducing the nearest new verified worker by name and inviting them to consider their quote. (4) Aggregator First Job Bonus — aggregators earn ₦1,000 additional commission when a worker they onboarded completes their first job within 3 days, incentivising aggregators to use their community relationships to actively source that first job. (5) Introductory rate signal on new worker profiles. (6) First job celebration notification to both parties creating emotional investment and positive brand association. (7) Preferred routing to lower-stakes job categories first — cleaning, painting, fumigation — to build a rating foundation before higher-stakes electrical fault and AC assessment jobs. This system does not compromise the probation accountability framework: probation governs monitoring and consequences, the advantage system governs visibility and opportunity. Both operate simultaneously on new workers.
+0158: NoStyle: IMPLEMENTATION: worker_profiles.newWorkerBoostExpiresAt (approvedAt + 3 days), worker_profiles.firstJobCompletedAt, aggregator_bonuses table (bonusType: ONBOARDING | FIRST_JOB), jobs.invitedNewWorkerId (tracks warm introduction conversion), warm_introduction_queue job fires at T+30min for unfilled jobs
+0159: NoStyle: P-010 Customer and worker form direct relationship — platform disintermediated [CRITICAL] Affects: Platform — Retention
+0160: NoStyle: THE PROBLEM: After Fundi introduces a customer to a trusted worker, both parties have strong financial incentive to work directly in future — the worker keeps 100% and the customer avoids any commission. In Nigeria this is amplified by deep loyalty culture. Once a customer personally trusts a specific worker, they will call that worker's number directly forever unless Fundi provides something more valuable than a direct phone relationship.
+0161: NoStyle: THE SOLUTION: Multi-layer retention architecture: (1) Favourite Worker System — customers save workers post-job and book them in one tap from their saved list, making the app faster and more convenient than searching through phone contacts. (2) Property Maintenance History — every Fundi job creates a permanent timestamped, documented record including what was done, who did it, what it cost, and photo evidence. This log is downloadable and useful for insurers and property sales. Leaving Fundi means losing this record permanently. (3) Worker Reputation Lock-in — ratings, reviews, job history, and pro badges exist only on Fundi and cannot be transferred. Going independent means losing all provable credibility instantly. (4) Loyalty Commission Reduction — commission drops from 12% to 9% to 7% for established repeat customer-worker pairs, removing the financial incentive to bypass the platform for loyal relationships. (5) Worker Public Profile Link — every worker gets a shareable URL (fundi.ng/worker/name) they can put on business cards and WhatsApp status, making their Fundi profile their professional identity rather than a competitor to their personal number. (6) Recurring Booking feature — customers pre-schedule regular workers for periodic maintenance directly in-app, removing any reason to call directly. (7) Worker Financial Services in Phase 2 — income-backed loans create platform dependency that makes leaving financially costly.
+0162: NoStyle: IMPLEMENTATION: customer_favourites table, maintenance_history table (jobId, customerId, workerName, date, cost, completionPhotos[], notes), commission_tiers table (customerId + workerId pair + completedJobCount), recurring_bookings table, worker public profile endpoint (no auth required)
+0163: NoStyle: P-011 Button phone workers cannot compete with smartphone users on quote speed [HIGH] Affects: Worker — Fairness
+0164: NoStyle: THE PROBLEM: Smartphone users submit quotes in under 2 minutes while SMS and USSD users take 8–10 minutes. Button phone workers consistently miss jobs before they can respond, become discouraged, and abandon the platform — reducing geographic coverage and supply quality in lower-income areas where they are most concentrated.
+0165: NoStyle: THE SOLUTION: Tiered Quote Window System: STANDARD jobs have a 2-hour quote window giving all worker types adequate time to respond fairly. URGENT jobs have a 30-minute window with a customer-paid urgency premium. EMERGENCY jobs allow instant customer acceptance with the highest premium. SMS quote submission simplified to one shortcode reply — "QUOTE 28000" — with no menu navigation required. Pre-set Quote Range: workers configure a default price range during onboarding; if they do not submit a formal quote within 15 minutes, system automatically sends their range to the customer as an Expression of Interest keeping them visible. Hard server-side deadline guard rejects late submissions with an informative SMS explaining the specific reason.
+0166: NoStyle: IMPLEMENTATION: jobs.urgencyType (STANDARD | URGENT | EMERGENCY), jobs.urgencyFeeKobo, jobs.quoteWindowExpiresAt (computed at creation), worker_profiles.defaultQuoteMin + defaultQuoteMax, SMS parser service, QuotesService deadline guard (HTTP 409 + SMS rejection notification)
+0167: NoStyle: P-012 Workers have multiple trade skills with no way to represent or monetise them [MEDIUM] Affects: Worker
+0168: NoStyle: THE PROBLEM: Many Nigerian tradespeople practice multiple trades — an electrician who also repairs generators, a plumber who also does basic welding. Forcing a single category permanently limits their earning potential and reduces the platform's supply breadth across categories.
+0169: NoStyle: THE SOLUTION: Tiered Multi-Skill System: every worker has one Primary Trade (core identity, all NIN verification and initial portfolio evidence assessed against this) plus up to two Secondary Trades unlocked by activity milestones. Secondary Trade 1 unlocks after 5 completed primary jobs. Secondary Trade 2 unlocks after 10 total completed jobs across any trade. Both secondary trades require portfolio photo upload and lightweight admin approval within 24 hours. Secondary trades maintain independent rating scores that are displayed only after the worker completes a minimum of 3 jobs in that secondary trade. Job matching returns primary trade workers ranked above secondary trade workers in all results, with clear labelling visible to customers. Maximum 3 trades enforced — more than 3 dilutes trust and floods workers with irrelevant notifications.
+0170: NoStyle: IMPLEMENTATION: worker_profiles.secondaryTrades (TradeCategory[], max 2), worker_profiles.secondaryRatings (JSON {trade: avgRating}), worker_profiles.secondaryJobCounts (JSON), quotes.tradeContext (PRIMARY | SECONDARY), matching query ordering logic
+0171: NoStyle: P-013 Customers do not know formal trade category names — search discovery fails [HIGH] Affects: Customer
+0172: NoStyle: THE PROBLEM: No Nigerian customer says "appliance repairer." They say "the person who fixes fridges" or "my blender don spoil." Category-only navigation fails every customer who searches descriptively, in Pidgin English, or by naming the specific broken item.
+0173: NoStyle: THE SOLUTION: Two-part discovery system: (1) Searchable Keyword Dictionary — a database table mapping hundreds of plain-language terms, Pidgin phrases, specific appliance names, brand names, and symptom descriptions to the correct trade category. Three-level matching pipeline: exact keyword hit → partial contains match → fuzzy PostgreSQL trigram similarity (handles misspellings and casual Pidgin). Every search returning zero results automatically logged for admin review and dictionary expansion — the system improves continuously from real Nigerian user behaviour. (2) Trade Tooltip — every trade category card has a question-mark icon revealing a single-sentence plain-language description written in the way Nigerians actually describe the service, not a formal trade directory definition. Language field supports future Yoruba, Igbo, and Hausa term sets.
+0174: NoStyle: IMPLEMENTATION: trade_keywords table (keyword, tradeCategory, weight 1–10, language), pg_trgm PostgreSQL extension, unmatched_searches table (query, userId, resolved, mappedTo), tooltip copy per trade in app CMS
+0175: NoStyle: P-014 Workers go idle before organic demand builds — The Liquidity Valley [CRITICAL] Affects: Platform — Launch
+0176: NoStyle: THE PROBLEM: Before organic customer demand reaches sufficient volume, verified workers sit idle during the pre-launch period. Workers who experience a long empty stretch mentally abandon the platform even while technically registered — destroying the supply side before it ever produces value. If early workers do not earn from the platform within their first days of joining, no later demand will bring them back.
+0177: NoStyle: THE SOLUTION: Do not launch publicly to consumers first. Before the public consumer launch, the sales team directly approaches property managers and estate management companies in premium Lagos zones — Lekki Phase 1, Ikeja GRA, VGC, Banana Island. A single estate manager represents 50–200 recurring maintenance jobs per month. Signing a minimum of 10 such organisations before public launch creates a guaranteed job pipeline that keeps first-wave workers active and earning from day one. The first month offered free of platform commission is a justifiable customer acquisition cost. Additionally approach property developers completing building handovers — new construction always requires punch-list work — and home insurance companies with maintenance partnership obligations. The platform opens publicly to consumers only when the worker response speed metric demonstrates that no customer will wait more than a few hours for their first quote.
+0178: NoStyle: IMPLEMENTATION: b2b_contracts table (orgName, type, startDate, freeMonthExpiry, estimatedJobsPerMonth), launch_readiness_dashboard (worker response speed must pass threshold before public launch gate), estate_onboarding sales playbook
+0179: NoStyle: P-015 First serious incident — no crisis response architecture [CRITICAL] Affects: Platform — Trust
+0180: NoStyle: THE PROBLEM: At scale, a harmful incident involving a worker — theft, assault, property damage — is statistically inevitable. How Fundi responds publicly to the first major incident will permanently define whether the platform is trusted or feared. The current design has a panic button but no crisis architecture surrounding it.
+0181: NoStyle: THE SOLUTION: Build the response infrastructure before it is needed. (1) Fundi Protection Commitment — a specific, plain-language published policy stating exactly what Fundi will do when something goes wrong, including defined compensation limits and response timelines. This is displayed to customers prominently before they ever need it, not buried in terms of service. (2) Named Accountability Owner — designate one founder or senior leader as the permanent public-facing accountability owner whose role is to respond personally, quickly, and visibly to incidents — not through a support ticket system. (3) Prominent Panic Button — always visible on the active job screen, never hidden in a menu. When pressed, sends the worker's NIN-linked identity and live job location to the customer's designated emergency contact and simultaneously alerts Fundi operations. (4) Worker Deterrent Messaging — workers are told explicitly during onboarding that their real government-verified identity is permanently tied to every job on the platform and that the panic button exists. The deterrent knowledge is as valuable as the button itself.
+0182: NoStyle: IMPLEMENTATION: jobs.panicButtonPressedAt, jobs.emergencyContactNotifiedAt, protection_commitment_page (publicly accessible, no login required), incident_reports table (incidentType, jobId, workerId, description, status, resolutionDate), named_accountability_owner designation in org config
+0183: NoStyle: P-016 Moderation bottleneck — human portfolio review cannot scale [HIGH] Affects: Platform — Operations
+0184: NoStyle: THE PROBLEM: Requiring human review of every worker's portfolio before approval works at 1,000 workers and collapses at 10,000 as quality degrades under pressure and the team becomes a permanent bottleneck on supply growth.
+0185: NoStyle: THE SOLUTION: Flip the model. Use automated NIN verification plus a lightweight automated portfolio check that flags only obvious red flags — no photos submitted, stock images detected, wrong trade category evident. Approve workers faster into PROBATION status and let the probation system do the real quality filtering through actual job performance. Human moderation team moves from upfront gatekeeper role to rapid-response exception team handling escalations, disputes, and suspension reviews. The number of escalations grows much more slowly than the number of new registrations — this architecture gets more efficient as it scales rather than less. Complement with a Community Reporting Layer — a one-tap, structured, evidence-required reporting tool that flags workers for immediate human review, turning the entire active customer base into a zero-cost distributed quality control network.
+0186: NoStyle: IMPLEMENTATION: moderation_queue (exception_only = true, auto-approve-to-probation flow), community_reports table (reporterId, workerId, category, evidence[], priority), auto-flag logic for suspicious portfolio patterns, exception_escalation workflow
+0187: NoStyle: P-017 Workers treated as supply, not stakeholders — loyalty gap [HIGH] Affects: Worker — Long-Term Retention
+0188: NoStyle: THE PROBLEM: The platform extracts commission from workers without giving them a genuine reason to feel loyalty to Fundi beyond transaction convenience. High-performing workers — the exact workers most valuable to the platform — are the first to be poached by any competitor offering even marginally lower fees.
+0189: NoStyle: THE SOLUTION: Worker Benefits Programme: negotiate bulk-rate group health insurance with a Nigerian provider such as Reliance HMO or Hygeia and offer workers access at cost with no Fundi markup. A worker who can access family health coverage through Fundi has a personal, tangible, non-financial reason to remain active on the platform that no competitor can easily replicate. Pair this with a Worker Milestone System creating a visible career trajectory: defined achievement thresholds at 10, 50, 100, and 200 completed jobs that unlock real, meaningful benefits — eligibility for premium business account jobs, priority placement in search results, early access to the lending product, access to exclusive trade networking events. Workers must experience the platform as career infrastructure rather than merely a job feed.
+0190: NoStyle: IMPLEMENTATION: worker_milestones table (workerId, milestone, achievedAt, benefitUnlocked), health_insurance_partner API integration, milestone_unlocked notification queue, milestone_badge displayed on worker profile and public certificate
+0191: NoStyle: P-018 No structured dispute resolution architecture [HIGH] Affects: Customer + Worker
+0192: NoStyle: THE PROBLEM: "Fundi mediates before escrow releases" is a one-line placeholder for what will be the most operationally demanding and brand-sensitive function in the business. Emotional, public disputes — especially on social media — are not handled by a mediation policy buried in terms of service.
+0193: NoStyle: THE SOLUTION: Structured dispute process with defined timelines that both parties see before any dispute ever occurs — surfaced at job posting and quote acceptance, not hidden in a help section. Process: dispute opened → both parties submit photo and written evidence within 24 hours → Fundi issues decision within 48 hours of evidence deadline → automatic escrow action executes based on decision outcome. At scale, replace single-admin decisions with a rotating Dispute Resolution Panel that includes at minimum one active tradesperson per relevant trade category. Workers accept unfavourable decisions more readily when they believe the panel genuinely understood the technical reality of what the job involved.
+0194: NoStyle: IMPLEMENTATION: disputes table (jobId, initiatorId, evidenceCustomer[], evidenceWorker[], openedAt, evidenceDeadline, decisionDeadline, status, resolution, panelDecision), dispute_panel_members table (memberId, tradeCategory, activeFrom, activeTo), auto-escrow-action trigger on dispute resolution
+0195: NoStyle: P-019 All revenue is reactive — no proactive recurring model [HIGH] Affects: Platform — Revenue Sustainability
+0196: NoStyle: THE PROBLEM: Every job on the platform currently happens because something broke. Revenue depends entirely on things going wrong, creating a fragile business model with high repeat customer acquisition costs for every individual transaction.
+0197: NoStyle: THE SOLUTION: Maintenance Scheduling feature integrated into the post-job confirmation flow: after every completed job, the customer receives a prompt — "Adewale just serviced your AC. Schedule the next service in 3 months?" One tap confirms the pre-booking. The job pre-books automatically in the system and Fundi triggers the full flow automatically when the scheduled date arrives — no repeat acquisition cost, no way for a competitor to intercept it. At scale this becomes the Fundi Home Care Plan subscription — a monthly fee covering scheduled maintenance visits across multiple trade categories with guaranteed worker availability — a fundamentally more defensible and predictable revenue model built directly on top of the existing infrastructure.
+0198: NoStyle: IMPLEMENTATION: scheduled_jobs table (customerId, workerId, category, scheduledFor, triggerNotificationDate, status), post-job scheduling prompt in confirmation flow, home_care_plans table (Phase 2 subscription model), scheduled_job_trigger queue (fires notification when triggerDate arrives)
+0199: NoStyle: P-020 Worker reputation has no portable real-world value [MEDIUM] Affects: Worker — Motivation
+0200: NoStyle: THE PROBLEM: A worker's Fundi rating existing only inside the app limits their personal motivation to build and protect it. Workers need to feel that their reputation has tangible value in the real world beyond a single app they may distrust.
+0201: NoStyle: THE SOLUTION: Fundi Verified Worker Certificate — a shareable, scannable digital credential with a QR code that the worker can print, share on WhatsApp status, or place on a physical business card. When the QR code is scanned, it opens a clean Fundi-hosted public page showing the worker's verified trade, NIN-verified status, rating, total job count, and years active on the platform — no login required for the viewer. This gives workers a portable professional identity they are proud of and personally motivated to protect. It also functions as zero-cost brand marketing — every time a worker shares their certificate with a new potential customer, Fundi's brand and verification infrastructure reaches a new user who did not require any platform acquisition spend.
+0202: NoStyle: IMPLEMENTATION: worker_public_profile page (fundi.ng/worker/{slug}, no auth required), worker_certificate QR code generation, certificate_share_count analytics, qr_scan_events table (tracks new user acquisition through certificate sharing)
+0203: NoStyle: P-021 Platform treats all of Lagos as one homogeneous market [MEDIUM] Affects: Platform — Intelligence
+0204: NoStyle: THE PROBLEM: Pricing norms, customer income expectations, and worker density vary significantly by LGA. Ignoring this creates friction — workers in premium areas feel commission is miscalibrated, customers in lower-income areas feel the platform skews expensive, and Fundi makes poor decisions about where to invest marketing and aggregator recruitment resources.
+0205: NoStyle: THE SOLUTION: LGA-Level Pricing Intelligence Layer built on top of transaction data the platform is already accumulating from day one. Consumer-facing: at the moment a customer reviews their received quotes, surface contextual price benchmarks — "The average electrician job in Lekki costs ₦25,000–₦60,000. Your quote of ₦35,000 is within normal range." This converts raw data into a trust signal at the highest-value decision moment. Internal-facing: the same data layer guides aggregator recruitment prioritisation, identifies demand gaps by LGA, and directs marketing spend toward under-supplied high-demand areas. Build the analytics infrastructure for this from the first day of transactions even if the consumer-facing display rolls out in Phase 2.
+0206: NoStyle: IMPLEMENTATION: analytics_aggregates table (category, lga, avgServiceFee, jobCount, period), pricing_intelligence API endpoint, benchmark_display component in quote review screen, internal analytics dashboard for LGA-level demand mapping
+0207: NoStyle: P-022 B2B product is a feature list not a solution to an organisational pain point [MEDIUM] Affects: Platform — B2B Revenue
+0208: NoStyle: THE PROBLEM: Business Accounts are described as a feature bundle — discounted commission, bulk posting, account manager — without solving the genuine operational pain point that would make a facility manager or property company consider Fundi infrastructure rather than a vendor they can replace.
+0209: NoStyle: THE SOLUTION: Build a genuine Fundi Business Dashboard that solves the finance and compliance problem specifically. Features that convert the platform from vendor to infrastructure: consolidated monthly invoices with job-level breakdowns compatible with common accounting software workflows; approved vendor lists where businesses pre-approve specific workers for their sites eliminating repeated vetting; per-category spending limits with automated approval workflows; complete digital job paper trail satisfying internal and external audit requirements. The moment Fundi makes a facility manager's quarterly audit easier and their CFO stops asking for documentation, the switching cost becomes very high. Layer on a Service Level Agreement product — a monthly retainer guaranteeing defined response times for urgent job categories — creating the most reliable and recurring B2B revenue Fundi can build, independent of reactive demand.
+0210: NoStyle: IMPLEMENTATION: business_accounts table (orgId, planTier, monthlyFee, commissionRate, slaResponseMinutes), approved_vendor_lists table (orgId, workerId, category, approvedAt), spending_limits table (orgId, category, monthlyLimitKobo), b2b_invoices table (orgId, period, jobIds[], totalAmount), sla_jobs table (orgId, category, guaranteedResponseMinutes)
+0211: NoStyle: P-023 No mechanism to make workers feel the platform is a long-term career, not a transaction app [HIGH] Affects: Worker — Long-Term Engagement
+0212: NoStyle: THE PROBLEM: Workers who see Fundi as just another way to find jobs will leave the moment a better option appears. Workers who see it as career infrastructure — their professional identity, their financial history, their path to health coverage and loans — have deep structural reasons to stay and grow within it.
+0213: NoStyle: THE SOLUTION: Career Progression Layer combining multiple platform elements into a coherent visible career narrative: the Milestone System (10, 50, 100, 200 jobs) with real unlockable benefits, the Worker Certificate as portable professional identity, the income history as the foundation for the lending product, the health insurance access as a benefit unavailable anywhere else, and the public profile as a growing professional asset. Every worker dashboard interaction should reinforce the message: "You are building something here that has real, growing value. Your 47th job is worth more than your 1st." The platform should feel less like an app and more like a professional home.
+0214: NoStyle: IMPLEMENTATION: worker_dashboard career_progress component (shows milestone progress, unlocked benefits, total earnings lifetime, certificate link), career_stage enum (STARTER | ESTABLISHED | EXPERT | MASTER based on job count), stage-appropriate messaging and UI treatment throughout app
+0217: NoStyle: — End of Part 1 — Part 2 covers: User Types · Verification · Onboarding Channels · Aggregator Model · New Worker Advantage System · Quote Windows · Multi-Skill System · Trade Categories
+0219: NoStyle: fundi · Your Trusted Hands, On Demand
+0220: NoStyle: Fundi Technologies Limited · Lagos, Nigeria · Confidential · 2026
+
+### Fundi_Documentation_Part2.docx
+0001: NoStyle: FUNDI
+0002: NoStyle: Your Trusted Hands, On Demand
+0004: NoStyle: FULL PRODUCT DOCUMENTATION · VERSION 1.0 · PART 2 OF 3
+0006: NoStyle: Fundi Technologies Limited · Lagos, Nigeria · 2026
+0007: NoStyle: CONFIDENTIAL — For Authorised Personnel Only
+0009: NoStyle: PART 2 COVERS: User Types & Roles · Worker Verification · Onboarding Channels · Area Aggregator Model · New Worker Advantage System · Quote Window & Urgency System · Multi-Skill Worker System · Trade Categories & Keyword Search System
+0011: NoStyle: SECTION 05
+0012: Heading 1: User Types & Roles
+0013: NoStyle: The platform serves four distinct user types, each with dedicated flows, permissions, interfaces, and earning or spending mechanisms. Understanding these four types and their relationships is essential for all product, engineering, and design decisions.
+0016: Heading 2: 5.1 Worker Status Lifecycle
+0017: NoStyle: Every worker account passes through a defined status lifecycle governing what they can and cannot do on the platform at each stage.
+0019: List Paragraph: PENDING — Worker has registered and submitted verification materials. Awaiting admin review of NIN verification result and portfolio evidence. Cannot browse or quote jobs. Receives no job notifications.
+0020: List Paragraph: PROBATION — Worker has passed identity verification and portfolio review. Can browse and quote jobs. First 3 completed jobs are closely monitored — customer feedback during this period is weighted at 1.5× normal in the rating algorithm. A single verified serious complaint during probation triggers immediate suspension pending investigation. New Worker Advantage System is active during this entire period.
+0021: List Paragraph: ACTIVE — Worker has completed 3 clean probationary jobs. Full standing on the platform. All features available. Eligible for Pro badge. Subscription boost tier available. Eligible for secondary trade unlocks.
+0022: List Paragraph: SUSPENDED — Worker has been flagged for misconduct, sustained poor ratings below the minimum threshold, or a verified policy violation. Cannot browse or quote jobs. Cannot receive job notifications. Admin review required for reinstatement. Suspension reason communicated to worker.
+0024: Heading 2: 5.2 Worker Availability States
+0025: List Paragraph: AVAILABLE — Worker has toggled themselves available, has no active job in a blocking status, and is within a serviceable location. Receives job notifications on their registered channel.
+0026: List Paragraph: BUSY — Worker has an active job in ACCEPTED, IN_ASSESSMENT, or IN_PROGRESS status. Cannot submit new quotes. Quote button disabled in app with contextual messaging. Continues to receive job alerts but cannot act on them until current job resolves to CONFIRMED or CANCELLED.
+0027: List Paragraph: OFFLINE — Worker has manually toggled themselves unavailable. Receives no job notifications. Used for planned breaks, personal time, travel, or area changes. Can toggle back to AVAILABLE at any time.
+0029: Heading 2: 5.3 Customer Account Types
+0030: List Paragraph: INDIVIDUAL — Standard consumer account. Single billing. Personal job history. Favourite workers list. Property maintenance history for their registered address.
+0031: List Paragraph: BUSINESS — Organisation account with multiple user seats. Consolidated monthly invoicing. Approved vendor lists. Per-category spending limits. Digital audit trail. SLA response time options. Managed by an account admin within the organisation.
+0033: NoStyle: SECTION 06
+0034: Heading 1: Worker Verification System
+0035: NoStyle: Trust is the entire product. The verification system is multi-layered to be thorough without creating so much friction that legitimate workers abandon the process. Each layer compounds the platform's credibility over time and makes the verified worker network progressively harder for any competitor to replicate.
+0037: Heading 3: Layer 1 — Identity Verification (Automated, under 60 seconds)
+0038: List Paragraph: Worker submits their 11-digit National Identification Number (NIN) during onboarding via any channel — app, WhatsApp bot, or USSD.
+0039: List Paragraph: NIN verified against the NIMC government database via a licensed identity verification API provider.
+0040: List Paragraph: Automated liveness check: worker takes a selfie that is face-matched against the NIN photograph on government record.
+0041: List Paragraph: Worker's registered phone number must match the number associated with the NIN record.
+0042: List Paragraph: NIN stored encrypted at rest using AES-256 encryption before any database write. The encryption key is stored in a dedicated secrets management system — never in application code, environment files, or version control. NIN data must never appear in any log, error message, API response, or analytics record in any form.
+0043: List Paragraph: This layer is fully automated and completes in under 60 seconds with no human involvement.
+0045: Heading 3: Layer 2 — Work Evidence Review (Human moderation, 24–48 hours)
+0046: List Paragraph: Minimum 3 portfolio photos or one short work video uploaded at registration via any onboarding channel — app upload, WhatsApp attachment, or Aggregator-assisted upload.
+0047: List Paragraph: Reviewed by Fundi moderation team. Clear rejection reasons communicated so legitimate workers can resubmit corrected evidence without restarting the full process.
+0048: List Paragraph: Automated pre-screening flags obvious disqualifiers before human review: no photos submitted, stock images detected by reverse image search, trade category clearly mismatched to submitted work evidence.
+0049: List Paragraph: For secondary trade applications: same minimum portfolio requirement per trade, lightweight admin review within 24 hours.
+0051: Heading 3: Layer 3 — Probationary Period
+0052: List Paragraph: All newly approved workers begin at PROBATION status for their first 3 completed jobs regardless of how they were onboarded.
+0053: List Paragraph: Customer feedback during probation is weighted at 1.5× normal in the rating algorithm — a 3-star probation review has more negative impact than a 3-star review from an established Active worker.
+0054: List Paragraph: One verified serious complaint during probation triggers immediate suspension pending investigation — the threshold is lower than for Active workers.
+0055: List Paragraph: Three clean completed and confirmed jobs graduate the worker automatically to ACTIVE status, triggering a congratulations notification and badge upgrade.
+0057: Heading 3: Layer 4 — Aggregator Vouching (Applies to offline-onboarded workers)
+0058: List Paragraph: Workers physically onboarded by a registered Area Aggregator are personally vouched for by that aggregator at the time of submission.
+0059: List Paragraph: The aggregator's account is flagged and reviewed if a worker they vouched for is found to have submitted false identity or portfolio information.
+0060: List Paragraph: This social accountability layer mirrors how trust actually operates in Nigerian trade communities and gives offline-onboarded workers a credible introduction to the platform that carries genuine accountability weight.
+0062: Heading 3: Layer 5 — Community Reporting (Ongoing Quality Control)
+0063: List Paragraph: Any customer can submit a structured, evidence-required report against any worker from within an active or recently completed job.
+0064: List Paragraph: Reports require the customer to select a specific category — identity concern, property damage, unprofessional conduct, non-completion — and upload supporting evidence before submission.
+0065: List Paragraph: Three or more independent reports against the same worker within any 30-day window triggers automatic suspension pending admin investigation.
+0066: List Paragraph: This turns the entire customer base into a zero-cost distributed quality control network that scales with the platform automatically.
+0068: Heading 3: Layer 6 — Optional Premium Verification (Scale Feature)
+0069: List Paragraph: Trade association membership verification — NECA, COREN equivalents — unlocks a Trust Pro badge displayed prominently on the worker's profile.
+0070: List Paragraph: Criminal record check via a licensed partner — one-time fee charged to the worker as a professional investment. Workers receive a Trust Pro badge and gain access to corporate and high-value job postings as a result.
+0071: List Paragraph: Trust Pro workers appear higher in search results and are exclusively eligible for Business Account job postings.
+0073: Heading 2: 6.1 Assessment Fee Table by Trade
+0074: NoStyle: Every Assessment Job has a flat platform-set fee that covers the worker's time and travel for the diagnostic site visit. These fees are set by Fundi and cannot be negotiated by either party.
+0077: NoStyle: SECTION 07
+0078: Heading 1: Onboarding Channels
+0079: NoStyle: Fundi serves workers across the full spectrum of digital literacy in Nigeria. Four onboarding paths run in parallel to ensure no qualified tradesperson is excluded due to device limitations or technical unfamiliarity. This multi-channel supply strategy is itself a primary competitive moat — it gives Fundi access to a total addressable worker supply that any app-only competitor cannot reach.
+0081: Heading 3: Channel 1 — Mobile App (Digitally Literate Workers)
+0082: NoStyle: Full guided registration within the iOS and Android application. Covers NIN submission and automated verification, face match selfie, portfolio photo or video upload, trade category selection including secondary trades from the start, location setup, bank account registration for payouts, and default quote range configuration for the Expression of Interest feature.
+0084: NoStyle: This is the richest onboarding experience and produces the most complete worker profile from day one. Suitable for workers who are already comfortable navigating smartphone applications independently.
+0086: Heading 3: Channel 2 — WhatsApp Bot (Moderate Digital Literacy)
+0087: NoStyle: A conversational registration bot delivered entirely via WhatsApp Business API. No app download required. No web forms. No password creation. The worker interacts with the bot exactly as they would with any contact in their existing WhatsApp — by sending messages.
+0089: NoStyle: The bot guides workers step by step through the entire registration: full name, trade selection via numbered menu reply, NIN submission verified against NIMC API in real time with immediate pass or fail feedback, portfolio photos sent as standard WhatsApp image attachments and automatically uploaded to cloud storage, and location confirmation via share location or text description.
+0091: NoStyle: After registration is complete, WhatsApp continues as the worker's primary platform interface for as long as they choose: job notifications arrive as WhatsApp messages with full job details, quote submission is done by replying with a price and materials declaration, job status updates arrive as messages, and earnings summaries are available on request by sending a keyword.
+0093: NoStyle: Strategic Impact: Without the WhatsApp channel, the addressable worker supply is approximately 20–30% of Nigerian tradespeople — those with smartphones and app literacy. With it, the addressable supply includes virtually every smartphone owner in the country. This is not a nice-to-have feature. It is a supply side multiplier.
+0095: Heading 3: Channel 3 — SMS and USSD (Button Phone Users)
+0096: NoStyle: For workers without smartphones, a two-way SMS interface and USSD menu system work on any mobile phone with no data connection required — including basic button phones.
+0098: List Paragraph: Job notifications are delivered as SMS messages containing the job title, proximity in kilometres, trade category, urgency level, quote window closing time, and a single reply instruction.
+0099: List Paragraph: Quote submission is one SMS reply: "QUOTE 28000" sent to the platform shortcode. No menu navigation. No multi-step process. The backend SMS parser extracts the amount, validates the job is still within its quote window, creates a quote record linked to the worker's profile, and sends a confirmation SMS within seconds.
+0100: List Paragraph: Hard server-side deadline guard prevents any quote submission after the quote window has closed, regardless of channel. Workers who submit after deadline receive an informative SMS explaining the specific reason — the job was filled, the window closed, or the job was cancelled — not a generic error.
+0101: List Paragraph: USSD menu provides an alternative path for workers who prefer structured menus over free-text SMS replies. The USSD menu is intentionally kept to a maximum of one level deep — no nested menus that confuse users.
+0102: List Paragraph: Pre-set Quote Range configured during onboarding (see Section 10) enables button phone workers to remain visible to customers even when their formal quote submission is slower.
+0104: Heading 3: Channel 4 — Area Aggregator Physical Onboarding
+0105: NoStyle: Area Aggregators are community-embedded individuals who physically assist workers who cannot self-onboard digitally. They sit alongside workers, open the WhatsApp bot or app on the worker's phone, walk through each step with them, upload the portfolio photos, confirm the identity, and vouch for the worker as their guarantor.
+0107: NoStyle: This human layer is the most effective mechanism for penetrating deep informal worker networks — trade union halls, market communities, compound mechanics, neighbourhood electricians — that no digital channel can reach alone. The aggregator's financial incentive (onboarding bonus plus lifetime commission on every job the worker completes) ensures this channel is self-sustaining and scales with worker recruitment rather than requiring Fundi to staff it centrally.
+0109: NoStyle: IMPORTANT: The Aggregator channel is not optional for reaching the full potential of the worker supply base. Platform success in markets outside of tech-savvy urban demographics depends on this channel being actively managed and growing.
+0111: NoStyle: SECTION 08
+0112: Heading 1: Area Aggregator Model
+0113: NoStyle: The Area Aggregator is Fundi's most important supply growth mechanism and a structural competitive moat. It enables worker onboarding at scale without a large salaried field team, builds genuine community trust in areas where institutional platforms are historically distrusted, solves the new worker first-job problem through human relationships, and creates a self-funding, incentive-aligned network that grows with the platform rather than requiring constant central management.
+0115: Heading 2: 8.1 Who Aggregators Are
+0116: NoStyle: A Fundi Area Aggregator is a community-embedded individual who recruits, physically onboards, and locally manages skilled workers in their designated zone. They may be a trade union leader, a vocational school coordinator, a retired artisan known in their community, a market chairman, or simply a well-connected, organised, and trusted person in their neighbourhood. They are not Fundi employees. They are commission-based partners operating a self-funded micro-franchise on behalf of the platform.
+0118: Heading 2: 8.2 What Aggregators Do
+0119: List Paragraph: Recruit verified skilled workers in their designated geographic zone through existing community and professional relationships.
+0120: List Paragraph: Physically assist workers with the registration process — sitting alongside them to complete NIN verification, uploading portfolio photos, confirming trade category, setting bank account details.
+0121: List Paragraph: Vouch personally for the workers they onboard, creating social accountability backed by their own financial stake in each worker's performance.
+0122: List Paragraph: Actively source the first job for newly onboarded workers within 3 days of their approval — enabled by the ₦1,000 First Job Bonus incentive and powered by the aggregator's community relationships.
+0123: List Paragraph: Mediate minor disputes between workers in their zone and customers as the first line of resolution before escalation to Fundi central operations.
+0124: List Paragraph: Serve as the trusted, human, local face of Fundi in communities where a new platform needs genuine community endorsement to gain traction.
+0126: Heading 2: 8.3 How Aggregators Earn
+0128: Heading 2: 8.4 Aggregator Tiers
+0130: NoStyle: At scale, competition to become a Fundi State Agent in high-volume markets like Lagos will be significant. Aggregator tiers become a career path in their own right, attracting community leaders and entrepreneurs who see the passive income potential of building a productive zone of verified workers.
+0132: Heading 2: 8.5 Aggregator Accountability
+0133: List Paragraph: If a worker an aggregator vouched for is found to have submitted false identity or fraudulent portfolio evidence, the aggregator's account is flagged for review and their pending commissions are held pending investigation.
+0134: List Paragraph: Aggregators who consistently onboard workers that are suspended during probation for misconduct receive a formal warning and may be deactivated.
+0135: List Paragraph: Aggregator performance is tracked on an internal dashboard: workers onboarded, workers active, first-job conversion rate, zone job volume, dispute rate. Underperforming aggregators receive support and coaching before deactivation.
+0137: NoStyle: SECTION 09
+0138: Heading 1: New Worker Advantage System
+0139: NoStyle: This system exists to solve one of the most structurally damaging problems in any supply-side marketplace: the cold start barrier. Without it, new workers without ratings are systematically disadvantaged against established workers. If a new worker does not get their first job within approximately 3 days of joining, they will conclude the platform does not work for them and leave permanently — taking all their future productivity and community referrals with them. This is the same psychological barrier that prevents talented Nigerian freelancers from registering on Upwork or Freelancer.com.
+0141: NoStyle: The Balance Principle: This system does not compromise the probation accountability framework. Probation governs monitoring, consequence weighting, and accountability. The advantage system governs visibility and opportunity. These are independent dimensions. A new worker can have maximum visibility and maximum accountability operating simultaneously. Every escrow protection, every complaint trigger, and every probation monitoring rule remains fully active for new workers receiving the advantage boost.
+0143: Heading 3: Mechanism 1 — The "New on Fundi" Badge
+0144: NoStyle: For the first 3 days after account approval, every new worker displays a prominent "New on Fundi" badge on their profile card and in search results. This reframes newness as an advantage rather than a liability. Nigerian customers understand this signal intuitively: a new worker is hungry, eager, will try harder, and will be more careful about earning their first positive review. This is the same psychology that drives Nigerians to try newly opened restaurants — the owner is still personally invested and standards have not yet become complacent. The badge is a trust signal, not a warning label.
+0146: Heading 3: Mechanism 2 — Hidden Algorithmic Ranking Boost
+0147: NoStyle: During the first 3 days only, new workers receive a silent ranking adjustment in all job search results and job notification dispatch ordering. Specifically: new workers rank above workers who have been inactive on the platform for 7 or more days, and new worker notifications are included in the first dispatch batch sent to customers alongside established workers rather than in any secondary batch. This boost is completely invisible — not shown to customers, not shown to workers, not referenced in any UI. It is a purely algorithmic adjustment that expires automatically 3 days after approval.
+0149: Heading 3: Mechanism 3 — Warm Introduction System
+0150: NoStyle: For any job that has been live for 30 minutes with no accepted quote, the system automatically sends the posting customer a direct in-app message: "There is a verified worker nearby who recently joined Fundi. They are NIN-verified and eager to work. Would you like to invite [Worker Name] to quote for your job?" The customer can accept the introduction with one tap.
+0152: NoStyle: A customer who has been waiting 30 minutes for quotes is psychologically primed to consider options they might not have selected from an initial cold browse. The platform's direct endorsement — "we know this person, they are verified, they want this work" — carries meaningful weight in this context and directly converts the platform's trust infrastructure into a new worker acquisition advantage.
+0154: Heading 3: Mechanism 4 — Aggregator First Job Bonus
+0155: NoStyle: Aggregators earn a ₦1,000 First Job Bonus when a worker they personally onboarded completes their first job within 3 days of receiving account approval. This creates a powerful and self-funding incentive chain: the aggregator has community relationships that the algorithm cannot replicate, and they have a direct financial reason to use those relationships to find the new worker their first job rather than waiting passively for the platform to do it. Human networks with aligned financial incentives consistently outperform algorithms for cold start problems in relationship-driven markets.
+0157: Heading 3: Mechanism 5 — Introductory Rate Signal
+0158: NoStyle: During the 3-day boost period, the new worker's profile displays a supplementary line: "New worker — often offers competitive introductory rates." This is not a price cap, not a requirement, and not enforced by the platform. It is a positioning signal that manages customer expectations and gives the new worker a natural advantage with price-sensitive customers who will actively choose to hire newer workers as a result.
+0160: Heading 3: Mechanism 6 — First Job Celebration Flow
+0161: NoStyle: When a customer's job with a new worker is confirmed as complete, the platform sends a specific notification to the customer: "You helped [Worker Name] complete their first job on Fundi. Your review will help build their career here." This creates genuine emotional investment. A customer who feels they have helped someone build something is more likely to leave a generous review, more likely to return to the platform, and more likely to hire the same worker again — directly addressing disintermediation at the very first customer-worker relationship.
+0163: Heading 3: Mechanism 7 — Preferred Category Routing
+0164: NoStyle: During the first 7 days after approval, new workers' job notifications are preferentially weighted toward lower-stakes job categories that carry less customer risk and produce immediately verifiable outcomes: cleaning jobs, painting jobs, curtain and blinds installation, fumigation and pest control. This is not a restriction — new workers can and will receive notifications for all categories in their registered trade. It is a weighting preference that increases the probability of new workers receiving jobs where customer expectations are easier to meet and positive first reviews are more naturally produced. After 7 days, standard category weighting resumes.
+0166: Heading 2: 9.1 System Summary Table
+0168: NoStyle: SECTION 10
+0169: Heading 1: Quote Window & Job Urgency System
+0170: NoStyle: The tiered quote window system balances response speed for urgent customers with structural fairness for workers across all device types and digital literacy levels. Without this system the platform would systematically disadvantage SMS and USSD workers and progressively lose its lower-end supply base in the areas where it needs coverage most.
+0172: Heading 2: 10.1 Urgency Tiers
+0174: Heading 2: 10.2 Early Accept Logic
+0175: NoStyle: During any standard 2-hour window, the customer may accept a quote at any time if they see a worker with strong ratings and a satisfactory price. The platform does not force them to wait. When the customer taps to accept early, the app presents a confirmation prompt showing the time remaining in the window and how many workers have quoted so far — inviting them to wait for more options if they choose. This makes early acceptance an informed, deliberate decision rather than an accidental one.
+0177: Heading 2: 10.3 Pre-Set Quote Range — Expression of Interest
+0178: NoStyle: During onboarding, all workers are invited to configure a default price range for their primary trade — for example, minimum ₦15,000 and maximum ₦45,000 for plumbing jobs. This configuration is optional but strongly encouraged for SMS and USSD workers.
+0180: NoStyle: For any job where an SMS or USSD worker has not submitted a formal quote within the first 15 minutes of the window, the system automatically sends their pre-set range to the customer as an Expression of Interest notification: "Kola Makinde is available for your job. His typical rate for this type of work is ₦15,000–₦45,000. Tap to invite him to quote formally."
+0182: NoStyle: The customer can accept the introduction with one tap, after which Kola receives a notification and submits a formal quote via SMS reply. This keeps SMS and USSD workers visible and competitive regardless of their response speed, eliminating the structural speed disadvantage without removing the formal quote requirement that protects customers.
+0184: Heading 2: 10.4 Deadline Enforcement Guard
+0185: NoStyle: A hard server-side guard runs three sequential checks before processing any inbound quote from any channel:
+0187: List Paragraph: Job status must be OPEN or QUOTED. If status is ACCEPTED or beyond, the quote is rejected.
+0188: List Paragraph: Current server timestamp must be earlier than jobs.quoteWindowExpiresAt. If the window has closed, the quote is rejected.
+0189: List Paragraph: No accepted quote may already exist on this job. If a quote has been accepted, the job is no longer available.
+0191: NoStyle: If any check fails, the worker receives a channel-appropriate response explaining the specific reason for rejection — not a generic error. For app workers this is an error message with explanation. For WhatsApp workers it is a WhatsApp message. For SMS and USSD workers it is an SMS. The specific language for each rejection type is documented in the copy guide and should make the worker feel informed rather than confused.
+0193: NoStyle: IMPORTANT: The deadline guard must be implemented at the service layer and cannot be bypassed by any client application. This is a financial integrity requirement, not just a UX preference.
+0195: NoStyle: SECTION 11
+0196: Heading 1: Multi-Skill Worker System
+0197: NoStyle: Many Nigerian tradespeople are multi-skilled. An electrician who also repairs generators. A carpenter who also tiles floors. A plumber who also does basic welding. Forcing a permanent single-category registration limits their earning potential, reduces the platform's supply breadth across categories, and ignores a genuine characteristic of the Nigerian informal trade workforce.
+0199: NoStyle: The multi-skill system supports up to three skills per worker — one primary and up to two secondary — with a structured unlock process that ensures secondary skills are backed by genuine activity evidence rather than self-declaration.
+0201: Heading 2: 11.1 Skill Structure
+0202: List Paragraph: PRIMARY TRADE — the worker's core professional identity. All initial NIN verification and portfolio evidence is assessed specifically against this trade. Shown as the worker's profile headline. The main rating score is built here. Governs which search results and job notifications the worker receives at full priority.
+0203: List Paragraph: SECONDARY TRADE 1 — unlocks automatically after the worker completes 5 jobs in their primary trade. Worker must upload a minimum of 2 portfolio photos demonstrating work in this secondary trade. Undergoes lightweight admin review within 24 hours. An independent rating score for this trade is tracked separately from the primary rating.
+0204: List Paragraph: SECONDARY TRADE 2 — unlocks automatically after the worker completes 10 total jobs across any trade. Same portfolio upload and admin review requirement as Secondary Trade 1. A second independent rating tracked separately.
+0206: Heading 2: 11.2 Why Maximum Three Trades
+0207: List Paragraph: Trust signal preservation — a profile listing 6 or more trades appears opportunistic rather than skilled. Nigerian customers rightly distrust claims of unlimited capability. Three trades maintains professional credibility and focused accountability.
+0208: List Paragraph: Notification quality — unlimited trade subscriptions produce excessive job alerts. Workers begin ignoring notifications, degrading platform-wide response rates.
+0209: List Paragraph: Platform accountability — three trades is the manageable maximum for which the platform can meaningfully hold a worker to quality standards simultaneously. Beyond this, quality accountability becomes too diluted to enforce meaningfully.
+0211: Heading 2: 11.3 Secondary Trade Matching and Display Rules
+0212: List Paragraph: Job matching queries return primary trade workers ranked above secondary trade workers in all search results and notification dispatch.
+0213: List Paragraph: Customer-visible labelling is clear and honest on every worker card and profile: "Primary Trade: Electrician" or "Also available for: Generator Repair (secondary skill)."
+0214: List Paragraph: Secondary trade ratings are displayed on worker profiles only after the worker completes a minimum of 3 jobs in that specific secondary trade. Before this threshold the label reads: "New to this trade — rating building."
+0215: List Paragraph: The tradeContext field on every quote record tracks whether the worker is quoting in their primary or secondary capacity. This data is used for secondary rating calculation and for dispute analysis.
+0216: List Paragraph: A worker who attempts to add a third secondary trade receives a clear explanation of the three-skill maximum and the reasoning behind it. This is not a system error — it is a deliberate product decision communicated honestly.
+0218: NoStyle: SECTION 12
+0219: Heading 1: Trade Categories & Keyword Search System
+0220: Heading 2: 12.1 MVP Launch — 16 Core Trades
+0221: NoStyle: Fundi launches with 16 core trade categories selected for high demand frequency, high urgency, strong monetisation potential, and the existence of a significant trust gap in the current Nigerian informal market. Each category has a plain-language tooltip description written for how Nigerians actually describe the service — accessible via a question-mark icon on every trade card.
+0224: Heading 2: 12.2 Phase 2 Trade Expansion (6–12 months post-launch)
+0226: Heading 2: 12.3 Keyword Search System
+0227: NoStyle: No Nigerian customer uses formal trade category names when describing a home problem. The keyword search system is the primary discovery mechanism for the majority of customers who will search descriptively in plain language, Pidgin English, by the name of a specific broken appliance, or with common spelling errors.
+0229: Heading 3: How Keyword Search Works
+0230: List Paragraph: Customer types their description into the search bar — "cockroach in my kitchen," "my fridge is not cooling," "gen no dey start," "AC dey blow hot."
+0231: List Paragraph: Backend TradesService runs three-level matching in sequence. Level 1: exact keyword match against the trade_keywords table — instant result. Level 2: partial contains match — query string contained within any keyword. Level 3: fuzzy trigram similarity match via PostgreSQL pg_trgm extension — catches misspellings, abbreviated words, and informal Pidgin variations. Minimum similarity score of 0.3 required.
+0232: List Paragraph: Results returned are ranked by match weight (1–10, higher = more confident match) and then by trade category confidence. Multiple trade categories may be returned if the query matches more than one.
+0233: List Paragraph: Customer sees results with trade name, tooltip description, and a visual confidence indicator. They select their intended trade and proceed to job posting.
+0234: List Paragraph: If the search returns zero results across all three levels, the query is logged to the unmatched_searches table with the customer's user ID, timestamp, and full query string. This table is reviewed weekly by the admin team and high-frequency unmatched terms are added to the keyword dictionary within 48 hours.
+0236: Heading 3: Sample Keyword Mappings
+0238: Heading 3: Keyword Dictionary Management
+0239: List Paragraph: The trade_keywords table stores each keyword with its mapped trade category, a confidence weight from 1 to 10, and a language field (en, pidgin, yoruba, igbo, hausa).
+0240: List Paragraph: At MVP launch, the dictionary is seeded with a minimum of 50 keywords per trade category covering the most common plain-language, Pidgin, appliance name, and brand name variations.
+0241: List Paragraph: The unmatched_searches log drives continuous improvement — every unique unmatched search is a gap in the dictionary that a real Nigerian customer exposed. High-frequency gaps are treated as P1 issues resolved within 48 hours.
+0242: List Paragraph: Yoruba, Igbo, and Hausa keyword sets are Phase 2 additions. The language field is built into the schema from day one so adding them requires only new data rows, not schema changes.
+0245: NoStyle: — End of Part 2 — Part 3 covers: Retention · Payments · Monetisation · Competitive Moat · Data Models · API · Background Jobs · Security · Performance · QA · DevOps · Legal · Go-To-Market · Feature Roadmap · Vision
+0247: NoStyle: fundi · Your Trusted Hands, On Demand
+0248: NoStyle: Fundi Technologies Limited · Lagos, Nigeria · Confidential · 2026
+
+### Fundi_Documentation_Part3.docx
+0001: NoStyle: FUNDI
+0002: NoStyle: Your Trusted Hands, On Demand
+0004: NoStyle: FULL PRODUCT DOCUMENTATION · VERSION 1.0 · PART 3 OF 3
+0006: NoStyle: Fundi Technologies Limited · Lagos, Nigeria · 2026
+0007: NoStyle: CONFIDENTIAL — For Authorised Personnel Only
+0009: NoStyle: PART 3 COVERS: Retention & Anti-Disintermediation · Payment Architecture · Monetisation Model · Competitive Moat · Core Data Models · API Architecture · Background Jobs · Security · Performance · QA · DevOps · Legal & Compliance · Go-To-Market · Feature Roadmap · Open Questions · Acquisition Potential · Vision
+0011: NoStyle: SECTION 13
+0012: Heading 1: Retention Strategy & Anti-Disintermediation
+0013: NoStyle: Disintermediation — where customers and workers form direct relationships and bypass the platform — is the primary ongoing threat to service marketplace economics. In Nigeria this is amplified by deep loyalty culture: when something works for a Nigerian, they stay with it. Once a customer personally trusts a specific worker, they will call that worker's number directly forever unless Fundi provides something more valuable than a direct phone relationship.
+0015: NoStyle: Fundi's strategy does not attempt to prevent human relationships from forming. It makes the platform the best infrastructure for those relationships — faster, safer, and more valuable than any direct connection.
+0017: Heading 3: Favourite Worker System
+0018: NoStyle: After any completed and confirmed job, the customer is prompted to add the worker to their Favourites list. Favourited workers appear at the top of the customer's home screen. Direct booking is available with one tap — no searching, no browsing quotes, no waiting for a window. The app becomes faster and more convenient than locating a saved phone number in contacts. This transforms Fundi from a discovery tool into a relationship management infrastructure layer that the customer actively benefits from using.
+0020: Heading 3: Property Maintenance History
+0021: NoStyle: Every completed job on Fundi creates a permanent, timestamped record in the customer's Property Maintenance History: what work was done, which worker did it, the exact cost, the date, and photo evidence of completion. This log is downloadable as a PDF, shareable with home insurers, and useful when selling the property as documented proof of maintenance. A customer who leaves Fundi loses this record permanently. Competing platforms cannot offer historical records built on Fundi transactions. This creates a switching cost that compounds with every job completed — the longer a customer uses Fundi, the more valuable their maintenance history becomes and the more costly leaving feels.
+0023: Heading 3: Worker Reputation Lock-in
+0024: NoStyle: A worker's Fundi profile — their NIN-verified identity, total job count, rating score, written reviews from named real customers, and earned badges — exists exclusively within Fundi and cannot be transferred, exported, or replicated elsewhere. A worker who stops using Fundi to work independently goes back to being an anonymous person asking strangers to trust them with no verifiable proof of their capabilities. Their Fundi profile is their professional credibility and it only has value while they remain active on the platform.
+0026: Heading 3: Loyalty Commission Reduction
+0027: NoStyle: Commission rates reduce progressively for established repeat customer-worker pairs, directly removing the financial incentive to bypass the platform for ongoing loyal relationships.
+0030: Heading 3: Worker Public Profile Link
+0031: NoStyle: Every worker receives a permanent shareable profile URL — for example fundi.ng/worker/adewale-ogundimu — that they can put on their WhatsApp status, printed business card, or social media bio. The page shows their verified badge, trade category, rating, reviews, and a booking button that routes all bookings through Fundi. This completely flips the worker's incentive: instead of sharing a personal phone number which takes every future customer off-platform, they share their Fundi profile link which keeps every future booking on-platform. Their personal professional brand and the Fundi brand become indistinguishable.
+0033: Heading 3: Recurring Booking Feature
+0034: NoStyle: Customers can pre-schedule their regular workers for periodic maintenance directly within the app — for example scheduling their preferred cleaner every two weeks or their AC technician every three months. The booking and payment are triggered automatically by the platform when the scheduled date arrives. No competitor can intercept a pre-scheduled recurring booking. No reason to call the worker directly exists when the platform handles the scheduling automatically. This feature is particularly high-value for cleaning and fumigation jobs which naturally occur on predictable cycles.
+0036: Heading 3: Post-Job Escrow Reminder Messaging
+0037: NoStyle: Every post-job confirmation notification includes a brief, honest reminder: payment was only protected by escrow because this job was booked through Fundi. When a customer has a negative experience from an off-platform arrangement — and most Nigerian customers eventually will — Fundi's protection becomes a compelling and personal reason to return. The platform does not need to compete with the personal relationship. It needs to be the infrastructure that makes that relationship safer and better documented.
+0039: Heading 3: Worker Financial Services — Phase 2
+0040: NoStyle: Workers who maintain consistent income through Fundi become eligible for working capital loans based on their verified transaction history. A worker with an active Fundi loan will not leave the platform — their financial relationship with Fundi is more valuable than any commission saving from working independently. This is the most durable long-term retention mechanism available and the primary driver of acquisition interest from fintech companies who recognise the verified informal income data pipeline as strategically valuable.
+0042: NoStyle: SECTION 14
+0043: Heading 1: Payment Architecture
+0044: NoStyle: All payments flow through a licensed payment processor. Fundi holds no customer funds directly at any point. Every financial event generates a distinct, immutable payment record. The escrow model is the foundation of the platform's entire trust proposition and must be implemented with complete reliability.
+0046: Heading 2: 14.1 Payment Types
+0047: List Paragraph: ASSESSMENT_FEE — paid by customer upfront for Assessment Jobs before any worker is notified. Released unconditionally to the worker when they submit their Assessment Report regardless of whether the customer proceeds with the repair. Fundi commission does not apply to Assessment Fees — the full amount goes to the worker.
+0048: List Paragraph: SERVICE_FEE — the primary escrow payment made after quote acceptance. Held until the customer confirms job completion or the 48-hour auto-confirm queue fires. Commission is deducted before worker payout.
+0049: List Paragraph: AMENDMENT_TOP_UP — additional payment collected when a customer accepts a mid-job price amendment. Commission applies at the same rate as the original service fee for this job.
+0051: Heading 2: 14.2 Full Payout Calculation Sequence
+0052: List Paragraph: Determine gross service fee — the full amount the customer paid into escrow.
+0053: List Paragraph: Look up the applicable commission rate from the commission_tiers record for this specific customer-worker pair (7%, 9%, or 12%).
+0054: List Paragraph: Calculate commission amount: gross fee × commission rate.
+0055: List Paragraph: Calculate after-commission amount: gross fee minus commission amount.
+0056: List Paragraph: Check whether the worker has a registered aggregatorId. If yes, calculate aggregator cut: after-commission amount × aggregator's commission rate (3–5%). If no, aggregator cut is zero.
+0057: List Paragraph: Calculate worker payout: after-commission amount minus aggregator cut.
+0058: List Paragraph: Initiate bank transfer to worker's registered Paystack recipient code.
+0059: List Paragraph: Initiate bank transfer to aggregator's registered Paystack recipient code if aggregator cut is greater than zero.
+0060: List Paragraph: Update payment record: status = RELEASED, releasedAt = current timestamp, all calculated amounts recorded.
+0061: List Paragraph: Send payment released notification to worker and aggregator via their registered channel.
+0063: Heading 2: 14.3 Escrow Security Requirements
+0064: List Paragraph: Customer payments held in payment processor-managed sub-accounts segregated from Fundi's operational bank accounts. Fundi cannot access or deploy customer escrow funds for operational purposes under any circumstances.
+0065: List Paragraph: All payout calculations performed exclusively server-side. Client-submitted amounts are never trusted for any financial computation.
+0066: List Paragraph: Payment processor webhook calls verified via cryptographic HMAC signature before any processing begins. Unverified webhook calls rejected with HTTP 401.
+0067: List Paragraph: All payment state transitions must be idempotent — duplicate webhook delivery must not produce duplicate payouts under any circumstances. Implement idempotency keys on all transfer initiation calls.
+0068: List Paragraph: Full immutable audit log of every payment event including initiating actor, timestamp, input amounts, calculated amounts, and transfer reference numbers.
+0069: List Paragraph: Payment monitoring: failed payout attempts and webhook delivery failures generate immediate alerts to the on-call engineer. Payment failures are never silent.
+0071: NoStyle: SECTION 15
+0072: Heading 1: Monetisation Model
+0073: NoStyle: Fundi generates revenue through seven distinct streams designed to activate progressively as the platform scales. Stream 1 alone is sufficient to sustain early operations. Streams 2 through 7 represent compounding upside as user base, transaction volume, and platform maturity grow.
+0075: Heading 3: Stream 1 — Job Commission (Primary Revenue)
+0076: NoStyle: A commission of 7–12% is automatically deducted from the worker's service fee before every payout. The exact rate is determined by the loyalty tier for the specific customer-worker pair — 12% for a new pairing, 9% for the second job together, and 7% for the third job and beyond. This stream is fully automated, requires no sales effort at any scale, and grows directly with transaction volume.
+0078: NoStyle: Revenue Illustration: 100 completed jobs per day at ₦20,000 average service fee at 12% commission = ₦240,000 daily revenue = ₦7.2 million monthly at modest early-stage volume from commission alone.
+0080: Heading 3: Stream 2 — Worker Subscription Boost Tier
+0081: NoStyle: Workers on the free tier receive standard job visibility and standard notification priority. A monthly paid subscription at ₦2,000–₦5,000 per month unlocks enhanced platform benefits: priority placement in all search results and job notification dispatch order, a Featured Worker badge visible to customers, exclusive access to Business Account job postings, advanced earnings analytics dashboard, and early access to new trade categories and platform features.
+0083: NoStyle: Revenue Illustration: 1,000 subscribed workers at ₦3,000 per month average = ₦3,000,000 monthly passive revenue at zero marginal cost per subscriber.
+0085: Heading 3: Stream 3 — Business Accounts
+0086: NoStyle: Property management companies, facility managers, real estate developers, and businesses that regularly need tradespeople subscribe to a Fundi Business account at ₦20,000–₦50,000 per month. Business account features: discounted commission rates on all bookings, bulk job posting across multiple properties, dedicated account manager, consolidated monthly invoicing compatible with accounting workflows, approved vendor lists, per-category spending limits, complete digital audit trail per job, and optional SLA response time guarantees. The SLA product — a monthly retainer guaranteeing defined response times for urgent job categories — creates the most reliable recurring B2B revenue available and converts Fundi from a vendor to infrastructure for the business.
+0088: Heading 3: Stream 4 — Job Urgency Premiums
+0089: NoStyle: Customers who flag jobs as URGENT or EMERGENCY pay a platform premium of ₦500–₦3,000 depending on urgency level and trade category. This premium goes entirely to Fundi. Urgency pricing also manages customer behaviour — customers who genuinely need speed pay for it, reducing the volume of non-urgent jobs incorrectly labelled urgent by customers seeking faster responses without paying for them.
+0091: Heading 3: Stream 5 — Premium Worker Verification Badge
+0092: NoStyle: Workers who want deeper trust signals beyond standard NIN verification pay a one-time fee of ₦5,000–₦10,000 for enhanced verification: trade association membership confirmation, criminal record check via licensed partner, and physical address confirmation. Workers who complete this receive a Trust Pro badge with improved search placement and eligibility for Business Account jobs. Workers view this as a professional investment that pays for itself through higher-value job access.
+0094: Heading 3: Stream 6 — Insurance Layer (Scale Feature)
+0095: NoStyle: At scale, Fundi partners with a licensed Nigerian microinsurance provider to offer optional job insurance to customers at checkout. For a small per-job fee, the customer is insured against damage, theft, or non-completion. Fundi earns a referral commission on every policy sold. This stream simultaneously functions as a revenue source, a trust signal, and a customer conversion tool — making it one of the highest-ROI features at scale.
+0097: Heading 3: Stream 7 — Worker Financial Services (Long-Term)
+0098: NoStyle: Every job completed through Fundi builds a verifiable income record for the worker. This transaction history is the foundation for income-backed working capital loans offered to active workers. This is the highest long-term value revenue stream and the primary driver of strategic acquisition interest — fintech companies recognise the verified informal income data pipeline as an asset they cannot build from scratch.
+0100: Heading 2: 15.1 Revenue Projections
+0102: NoStyle: SECTION 16
+0103: Heading 1: Competitive Moat
+0104: NoStyle: A moat is what makes the business structurally hard to displace once established. Fundi's competitive advantages are not features — they are accumulated assets that compound over time and are fundamentally difficult to replicate quickly regardless of funding. A competitor can build a similar application in months. They cannot replicate what is listed below in years.
+0107: NoStyle: SECTION 17
+0108: Heading 1: Core Data Models
+0109: NoStyle: This section defines every principal data entity, its key fields, relationships, and governing business rules. This is the canonical reference for all engineering, systems design, and QA decisions. All fields described conceptually — engineering teams should translate to their chosen ORM and database conventions.
+0111: Heading 3: User
+0112: NoStyle: Base identity record for all platform participants regardless of role.
+0114: Heading 3: WorkerProfile
+0115: NoStyle: Extended profile for workers. One-to-one with User.
+0117: Heading 3: Job
+0118: NoStyle: Central transactional entity. Complete lifecycle tracked through status transitions.
+0120: Heading 3: AssessmentReport
+0121: NoStyle: Submitted by a worker after on-site inspection. One per job maximum.
+0123: Heading 3: JobAmendment
+0124: NoStyle: Maximum one per job. Unique constraint on jobId enforced at database level.
+0126: Heading 3: Payment
+0127: NoStyle: One record per payment event per job. Up to three records possible per job.
+0129: Heading 3: Supporting Models Summary
+0131: NoStyle: SECTION 18
+0132: Heading 1: API Architecture & Module Design
+0133: NoStyle: The backend is organised into independent, testable modules. Each module owns its endpoints, business logic, and data access. A Common module provides shared utilities. This structure supports parallel development — multiple engineers can work on different modules simultaneously without conflict.
+0136: Heading 2: 18.1 Authentication & Authorisation
+0137: List Paragraph: All protected routes require a valid JWT Bearer token in the Authorization header.
+0138: List Paragraph: Access tokens expire after 15 minutes. Refresh tokens expire after 30 days. Both issued on login.
+0139: List Paragraph: Role-Based Access Control via Guards. Mismatched role returns HTTP 403 Forbidden.
+0140: List Paragraph: @Public() decorator explicitly marks routes requiring no authentication: registration, login, payment webhook, WhatsApp webhook, worker public profile pages.
+0141: List Paragraph: WorkerStatusGuard on all worker job routes verifies profile status is ACTIVE or PROBATION before permitting access.
+0142: List Paragraph: Global validation pipe rejects malformed request bodies before they reach service logic.
+0144: NoStyle: SECTION 19
+0145: Heading 1: Background Job Architecture
+0146: NoStyle: Long-running and deferred tasks are processed off the main request-response cycle. This keeps API response times fast, provides retry logic for external API failures, and ensures critical financial operations are durable and do not fail silently.
+0149: NoStyle: SECTION 20
+0150: Heading 1: Security Requirements
+0151: NoStyle: Security is non-negotiable. The platform handles government identity data, facilitates financial transactions, and enables strangers to meet in private homes. All requirements below are mandatory, not advisory. The Security Reviewer must sign off before any of these areas ship to production.
+0153: Heading 3: Identity Data Protection
+0154: List Paragraph: All NIN data encrypted at rest using AES-256 before database write. Encryption key in dedicated secrets manager — never in code, environment files, or version control.
+0155: List Paragraph: NIN data must not appear in any log, error message, stack trace, API response, analytics record, or monitoring dashboard in any form at any time.
+0156: List Paragraph: Verified status (pass or fail) stored. Raw NIN numbers must not be retrievable by any API endpoint after initial submission verification.
+0157: List Paragraph: Face match confidence scores stored separately with restricted access for audit purposes only.
+0159: Heading 3: Authentication Security
+0160: List Paragraph: Passwords stored as bcrypt hashes with minimum cost factor of 12. Never stored, logged, or transmitted in plain text.
+0161: List Paragraph: JWT secrets minimum 64 characters of cryptographic randomness. Separate secrets for access tokens and refresh tokens.
+0162: List Paragraph: Rate limiting on authentication endpoints: maximum 5 failed attempts per phone number per 15-minute window before temporary lockout with exponential backoff.
+0163: List Paragraph: OTP codes expire after 5 minutes. Maximum 3 attempts per OTP code before a new code must be requested.
+0164: List Paragraph: All refresh tokens invalidated on password change and on explicit logout.
+0166: Heading 3: Payment Security
+0167: List Paragraph: Payment processor webhook calls verified via cryptographic HMAC signature before any processing begins. Unverified calls rejected immediately with HTTP 401.
+0168: List Paragraph: All payment amounts calculated server-side exclusively. Client-submitted amounts never used in any financial calculation under any circumstances.
+0169: List Paragraph: All payment state transitions idempotent — duplicate webhook delivery never produces duplicate payouts. Idempotency keys required on all transfer initiation calls.
+0170: List Paragraph: Escrow accounts in segregated sub-accounts separate from Fundi operational funds.
+0171: List Paragraph: Immutable audit log of every payment event. Payment failures generate immediate on-call alerts.
+0173: Heading 3: Data Protection — NDPR/NDPA Compliance
+0174: List Paragraph: Platform must comply with the Nigeria Data Protection Act (NDPA) 2023 before handling any user personal data.
+0175: List Paragraph: Data Protection Impact Assessment (DPIA) completed and documented before launch.
+0176: List Paragraph: Data Protection Officer (DPO) designated before launch.
+0177: List Paragraph: Privacy Policy NDPR-compliant, accepted at registration with timestamped consent records.
+0178: List Paragraph: Annual audit by NITDA-licensed Data Protection Compliance Organisation (DPCO) legally required.
+0179: List Paragraph: User data deletion requests honoured within 30 days per the Act.
+0181: Heading 3: API and Application Security
+0182: List Paragraph: All endpoints served over HTTPS. HTTP connections redirected. No exceptions.
+0183: List Paragraph: Request body size limits enforced on all endpoints.
+0184: List Paragraph: Rate limiting applied globally and specifically on sensitive endpoints.
+0185: List Paragraph: All database queries via parameterised ORM statements. Raw query execution requires Security Reviewer written approval.
+0186: List Paragraph: File upload endpoints validate file type by content inspection (not filename), enforce size limits, and scan for malware before cloud storage write.
+0187: List Paragraph: CORS configuration explicitly whitelists permitted origins. Wildcard origins prohibited in production.
+0189: NoStyle: SECTION 21
+0190: Heading 1: Performance Requirements
+0191: NoStyle: This section defines performance targets and the architectural patterns required to meet them. Primary reference for the Performance Engineer and Staff Engineer Reviewer.
+0193: Heading 2: 21.1 Traffic Projections at Month 12
+0195: Heading 2: 21.2 Response Time Targets
+0196: List Paragraph: Standard read endpoints: 95th percentile under 200ms.
+0197: List Paragraph: Escrow payment initiation: 95th percentile under 500ms.
+0198: List Paragraph: Worker proximity search (nearby workers query): 95th percentile under 300ms.
+0199: List Paragraph: Job notification delivery to all matching workers: within 30 seconds of job creation.
+0200: List Paragraph: Mobile app time-to-interactive on home screen: under 3 seconds on mid-range Android on 4G.
+0202: Heading 2: 21.3 Scaling Architecture
+0203: List Paragraph: API server: single vertically scaled instance sufficient for up to approximately 50,000 DAUs. Application is stateless by design (JWT auth, Redis for session state) so horizontal scaling behind a load balancer requires no architectural changes when the time comes. The transition from vertical to horizontal scaling is a configuration change, not a rebuild.
+0204: List Paragraph: Database: managed PostgreSQL with connection pooling via PgBouncer. Read replicas added when write performance degrades. All foreign keys and high-frequency query columns indexed from the initial migration — never added reactively under load.
+0205: List Paragraph: Cache: Redis for worker rating caches (1-hour TTL), nearby worker search results (5-minute TTL), WhatsApp bot session state, and queue storage.
+0206: List Paragraph: Proximity matching: haversine formula for MVP. Migrate to PostGIS spatial indexing when proximity query volume exceeds 10,000 per hour.
+0208: NoStyle: SECTION 22
+0209: Heading 1: Quality Assurance Requirements
+0210: NoStyle: Primary reference for the QA Engineer. All critical path items must have complete automated test coverage. A failing test in any critical path area must block deployment to production without exception.
+0212: Heading 2: 22.1 Critical Path — 100% Automated Coverage Required
+0213: List Paragraph: User registration and OTP verification for all four role types.
+0214: List Paragraph: Worker NIN verification — pass, fail, API timeout, and duplicate NIN scenarios.
+0215: List Paragraph: Complete fixed job lifecycle: post → multi-quote → accept → escrow payment → completion photo upload → customer confirmation → payout calculation and transfer initiation.
+0216: List Paragraph: Complete assessment job lifecycle: post → assessment fee payment → worker visit → report submission → assessment fee release → customer acceptance → balance payment → repair → completion → confirmation → payout.
+0217: List Paragraph: Assessment CANNOT_REPAIR scenario — verify full assessment fee refund and job closure.
+0218: List Paragraph: Assessment customer decline scenario — verify worker keeps fee, job closes, no service fee charged.
+0219: List Paragraph: Price amendment flow — acceptance (additional payment collected and correct payout), decline (worker completes original scope), second-amendment admin flag trigger.
+0220: List Paragraph: Worker availability lock — verify HTTP 409 returned when worker quotes with active job in any blocking status.
+0221: List Paragraph: SMS and USSD quote deadline guard — verify rejection at server level after quoteWindowExpiresAt for all channels.
+0222: List Paragraph: New worker boost — verify flags set on approval, warm introduction fires at T+30min on unfilled jobs, boost flags expire after 3 days.
+0223: List Paragraph: Aggregator First Job Bonus — verify ₦1,000 bonus credited when worker completes first job within 3 days.
+0224: List Paragraph: Multi-skill matching — verify primary trade workers rank above secondary trade workers in all result sets.
+0225: List Paragraph: All three payout commission tiers (12%, 9%, 7%) with and without aggregator cut scenarios.
+0226: List Paragraph: Paystack webhook idempotency — duplicate webhook delivery never produces duplicate payouts.
+0227: List Paragraph: 48-hour auto-confirm — verify queue fires and payout initiates correctly when customer does not respond.
+0228: List Paragraph: Community report threshold — verify third report within 30 days triggers automatic worker suspension.
+0229: List Paragraph: Dispute lifecycle — evidence submission within 24 hours, decision within 48 hours, auto-escrow action on resolution.
+0231: Heading 2: 22.2 Additional Test Requirements
+0232: List Paragraph: Unit test coverage: minimum 80% across all service layer files.
+0233: List Paragraph: Integration tests for all external API integrations: NIN verification, payment processor, push notifications, WhatsApp API, SMS API.
+0234: List Paragraph: Load testing at 3× projected peak traffic before public launch.
+0235: List Paragraph: Security penetration testing on authentication endpoints, payment flows, file upload, and NIN data handling before launch.
+0236: List Paragraph: Device testing on iOS and Android across minimum 5 physical devices including at least 2 low-end Android devices representative of the target worker demographic.
+0237: List Paragraph: Offline graceful degradation testing — app behaviour on network loss during an active job.
+0238: List Paragraph: SMS parsing tests — correct amount extraction, malformed input rejection, duplicate submission handling, deadline rejection.
+0240: NoStyle: SECTION 23
+0241: Heading 1: DevOps & Infrastructure Requirements
+0242: NoStyle: Primary reference for the DevOps Engineer. All requirements are mandatory for production deployment.
+0244: Heading 3: Environments
+0245: List Paragraph: DEVELOPMENT — local developer machines. Seeded test database. Mock or sandbox external APIs.
+0246: List Paragraph: STAGING — production-identical environment. Real external API credentials with test/sandbox keys. All deployments must pass staging validation before production promotion. QA runs against staging only.
+0247: List Paragraph: PRODUCTION — live environment serving real users. Zero-downtime deployments required. No maintenance windows for routine releases.
+0249: Heading 3: Deployment Requirements
+0250: List Paragraph: Automated CI/CD pipeline: every merge to main branch triggers the full automated test suite. On pass, automatically deploys to staging.
+0251: List Paragraph: Production deployments require explicit manual approval after successful staging validation and QA sign-off.
+0252: List Paragraph: Zero-downtime deployments via rolling updates or blue-green strategy. No planned maintenance windows acceptable.
+0253: List Paragraph: All database migrations must be backward-compatible with the currently running application version to support zero-downtime deploys.
+0254: List Paragraph: All secrets in a dedicated secrets manager. Never in environment files committed to version control. Developer machines must not have production credentials.
+0256: Heading 3: Monitoring Requirements
+0257: List Paragraph: Error tracking: all unhandled exceptions in API and mobile apps captured with full context — stack trace, user ID, request body, environment. Zero silent failures.
+0258: List Paragraph: Structured logging: all API requests logged with method, path, status code, response time, and user ID. Full-text search and alerting required.
+0259: List Paragraph: Uptime monitoring: synthetic health checks on critical endpoints every 60 seconds. Multi-channel alerts (SMS + messaging app) if any critical endpoint returns errors for 2 consecutive checks.
+0260: List Paragraph: Performance monitoring: p50, p95, p99 response times tracked per endpoint. Alert when p95 exceeds 500ms sustained for 5 minutes.
+0261: List Paragraph: Queue monitoring: queue depth and job failure rates tracked. Alert on failure rate exceeding 1% over any 10-minute window.
+0262: List Paragraph: Payment monitoring: failed payout attempts and missed webhook deliveries generate immediate on-call alerts. Payment failures are never acceptable as silent background events.
+0264: Heading 3: Backup and Recovery
+0265: List Paragraph: Automated daily database backups with 30-day retention. Point-in-time recovery capability required.
+0266: List Paragraph: Recovery Time Objective (RTO): platform restorable to operational state within 4 hours of total failure.
+0267: List Paragraph: Recovery Point Objective (RPO): maximum 1 hour of data loss acceptable in a disaster scenario.
+0268: List Paragraph: Backup restoration tested and documented monthly. An untested backup is not a backup.
+0270: NoStyle: SECTION 24
+0271: Heading 1: Legal & Regulatory Requirements
+0272: NoStyle: All items below must be completed before the platform handles any real user data or accepts any payments. Legal compliance is not a phase 2 activity.
+0275: NoStyle: SECTION 25
+0276: Heading 1: Go-To-Market Strategy
+0277: NoStyle: IMPORTANT: Fundi does not open to public consumers until the worker supply side is sufficiently stocked and the worker response speed metric passes its defined threshold. A customer who posts a job and waits more than a few hours for a quote will not return. Supply must be ready before demand is invited.
+0279: Heading 3: Pre-Launch — B2B Seeding (Before Any Public Consumer Access)
+0280: NoStyle: The Fundi sales team directly approaches property managers and estate management companies in target Lagos zones — Lekki Phase 1, Ikeja GRA, VGC, Banana Island. A single estate manager represents 50–200 recurring maintenance jobs per month. Signing a minimum of 10 such organisations before public launch creates a guaranteed job pipeline that keeps first-wave workers active and earning from their first weeks on the platform.
+0282: NoStyle: First month offered free of platform commission — a justifiable customer acquisition cost. Additional targets: property developers completing building handovers requiring punch-list work, and home insurance companies with maintenance partnership obligations.
+0284: Heading 3: Phase 1 — Lagos (Months 1–6)
+0285: List Paragraph: Recruit 20 Area Aggregators across 10 high-density LGAs before any consumer launch: Surulere, Mushin, Ikeja, Alimosho, Lagos Island, Yaba, Lekki, Ajah, Ikorodu, Oshodi.
+0286: List Paragraph: Target 1,000 verified active workers on platform before opening job posting to the public.
+0287: List Paragraph: Soft consumer launch via controlled waitlist — estate managers, property managers, and homeowner WhatsApp community groups.
+0288: List Paragraph: Content marketing: "How to find a trustworthy electrician in Lagos" — SEO content, TikTok, Instagram Reels showing real verification and job completion flows.
+0289: List Paragraph: Worker referral programme: verified workers earn ₦500 for every referred worker who achieves verified status.
+0290: List Paragraph: Branded worker ID cards with QR code linking to Fundi public profile distributed to all verified workers — physical trust signal when workers arrive at customer locations.
+0292: Heading 3: Phase 2 — Abuja & Port Harcourt (Months 7–12)
+0293: List Paragraph: Replicate aggregator model in FCT and Rivers State with locally recruited aggregators.
+0294: List Paragraph: B2B sales push to property management and facility management companies in both markets.
+0295: List Paragraph: PR positioning Fundi as the solution to Nigeria's skilled worker trust problem — pitch to technology and business media.
+0296: List Paragraph: Launch Business Account subscription tier for corporate clients.
+0298: Heading 3: Phase 3 — National Scale (Year 2)
+0299: List Paragraph: Expand aggregator network to all 36 states.
+0300: List Paragraph: Launch worker financial services lending product.
+0301: List Paragraph: Add Phase 2 trade categories.
+0302: List Paragraph: Initiate acquisition conversations and Series A investor discussions backed by 24 months of transaction data.
+0304: NoStyle: SECTION 26
+0305: Heading 1: Feature Roadmap
+0307: NoStyle: SECTION 27
+0308: Heading 1: Open Questions & Pending Decisions
+0309: NoStyle: These items require explicit decisions from product and technical leadership before implementation begins in the relevant area. No assumptions should be made at the engineering level for any item on this list.
+0312: NoStyle: SECTION 28
+0313: Heading 1: Acquisition Potential
+0314: NoStyle: With strong traction at 12–24 months, Fundi becomes strategically attractive to multiple acquirer categories. Each wants a different piece of what the platform has built.
+0317: NoStyle: SECTION 29
+0318: Heading 1: Vision
+0319: NoStyle: In five years, Fundi is the infrastructure layer for skilled work across Africa. Every verified plumber in Lagos, every trusted electrician in Nairobi, every reliable carpenter in Accra has a Fundi profile that is their professional identity, their income record, and their path to financial services.
+0321: NoStyle: Fundi does not merely connect workers to jobs. It formalises the informal economy. It gives millions of skilled Africans a digital presence, a verifiable reputation, and a financial identity for the first time in their professional lives. It turns the daily chaos of finding someone trustworthy to fix your AC into a 90-second experience you trust completely.
+0323: NoStyle: The problems Fundi solves — trust, discovery, payment protection, proactive maintenance, and economic inclusion — are not unique to Nigeria. They exist across every African market. Lagos is the proof of concept. The continent is the market.
+0325: NoStyle: The Goal: Build the platform so well that when a Nigerian homeowner needs a plumber at 8pm on a Sunday, they open Fundi without a second thought — because they already know the money is safe, the worker is verified, and their property maintenance record will be updated automatically when the job is done.
+0329: NoStyle: fundi · Your Trusted Hands, On Demand
+0330: NoStyle: Fundi Technologies Limited · Lagos, Nigeria · Confidential · 2026
+0331: NoStyle: End of Full Product Documentation · Parts 1, 2 & 3
+
+### Fundi_Systems_Design_v3.html.PDF
+pages 29
+
+--- page 1 ---
+TECHNICAL SYSTEMS DESIGN — V2.0 · UPDATED
+FundiArchitecture
+Complete backend systems design for the Fundi platform. N estJS + PostgreSQ L +
+Prisma. Every problem, solution, module, schema, flow, and integration mapped
+before a single line is written. Includes Assessment Job flow, W orker Lock,
+Communication layer, and W hatsApp Bot architecture.
+NestJS TypeScript PostgreSQL Prisma ORM Redis + BullMQ WebSockets Paystack
+Prembly Cloudinary Firebase FCM WhatsApp API Google Maps
+00 — PROBLEM & SOLUTION REGISTRY
+Every Problem We Solve
+A complete record of every user pain point identified during product design, who it affects, and
+exactly how Fundi's architecture resolves it. This is the source of truth for product decisions.
+P-001Cannot find a trustworthy skilled worker
+CUSTOMER
+CRITICAL
+THE PROBLEM
+Finding a plumber, electrician, or AC technician in Nigeria relies
+entirely on personal referrals. No referral network means no
+access to vetted workers. Strangers entering your home with
+zero accountability is a serious safety concern.
+FUNDI'S SOLUTION
+NIN identity verification via Prembly API. Liveness face-match
+check. Portfolio evidence review. Probationary period on first 3
+jobs. Persistent rating history and review system. Every worker's
+real identity is tied to their account permanently.
+WorkersModule · NIN Verify worker_profiles.status = PROBATION | ACTIVE reviews table · avgRating
+P-002Worker takes deposit and disappears or does poor work
+CUSTOMER
+CRITICAL
+THE PROBLEM
+Workers collect upfront payment then either disappear, do
+substandard work, or become unresponsive. Customer has no
+financial recourse and no formal record of the agreement.
+FUNDI'S SOLUTION
+Full escrow model. Customer pays into Paystack-held escrow
+after quote acceptance. Worker is paid ONLY after customer
+confirms job completion. 48-hour auto-confirm protects
+f u n d i P R O B L E M S A R C H I T E C T U R E M O D U L E S S C H E M A A U T H J O B F L O W A S S N e s t J S · v 2 . 0
+
+--- page 2 ---
+workers from unresponsive customers. Dispute mechanism if
+customer is unsatisfied.
+PaymentsModule · Escrow payments.status = IN_ESCROW jobs.auto-confirm queue (48hr)
+P-003No idea what fair pricing looks like before a worker arrives
+CUSTOMER
+HIGH
+THE PROBLEM
+Pricing for skilled labour in Nigeria is completely opaque. A
+customer has no baseline to know whether ₦ 15,000 for a
+plumbing job is fair or extortionate. Workers exploit this
+information asymmetry.
+FUNDI'S SOLUTION
+Competitive quote model — multiple workers bid on each job,
+creating natural market pricing. At scale, Fundi's transaction data
+builds a price intelligence layer showing customers the average
+range for their job type. Workers compete on both price and
+reputation.
+QuotesModule · multi-quote per job Data layer: avg price by category + LGA
+P-004Materials cost ambiguity — who buys what, disputes over receipts
+CUSTOMER
+WORKER
+HIGH
+THE PROBLEM
+Who buys the paint? Who buys the pipe fittings? Workers inflate
+materials costs. Customers refuse to reimburse. Both sides
+argue about what was agreed. No documentation, no resolution.
+FUNDI'S SOLUTION
+Mandatory materials declaration step in every quote. Worker
+must select: CUSTOMER_PROVIDES or WORKER_SOURCES
+before submitting. If worker sources, itemised estimate required.
+Customer confirms the same selection before escrow is funded.
+Both parties explicitly agree in-app, timestamped.
+quotes.materialsHandling = CUSTOMER_PROVIDES | WORKER_SOURCES Mutual confirmation enforced before payment
+P-005Unknown fault — cannot price a job before inspection
+CUSTOMER
+WORKER
+CRITICAL · Competitive Moat
+THE PROBLEM
+Customer's AC stopped cooling. Water heater is conducting
+electricity. Generator won't start. Customer doesn't know what's
+wrong — only that something is broken. Worker cannot quote
+without seeing the fault. Neither fixed pricing nor standard
+quoting fits this scenario. Covers an estimated 40% of all repair
+jobs.
+FUNDI'S SOLUTION
+Two-phase Assessment Job flow. Customer pays a small trade-
+specific Assessment Fee upfront ( ₦ 2,500– ₦ 10,000 depending
+on trade). Worker visits, inspects, submits a formal Assessment
+Report with photo evidence and itemised quote inside the app.
+Customer confirms diagnosis and pays balance. One price
+amendment permitted mid-job if deeper fault discovered —
+both parties must confirm. Everything documented,
+timestamped, and stored.
+jobs.pricingType = ASSESSMENT assessment_reports table job_amendments table (max 1)
+P-006Worker overcommits — accepts a job while already on another
+CUSTOMER
+HIGH
+THE PROBLEM
+A worker currently mid-job with one customer quotes and
+accepts another job they cannot actually attend. Customer 2
+waits, the worker doesn't show, trust is destroyed.
+FUNDI'S SOLUTION
+Hard server-side lock. QuotesService checks for any active job
+with status ACCEPTED or IN_PROGRESS before allowing a new
+quote submission. Returns HTTP 409 Conflict if active job exists.
+Mobile app also disables quote button with contextual message.
+
+--- page 3 ---
+Lock releases only when current job reaches CONFIRMED or
+CANCELLED status.
+QuotesService · activeJob check 409 ConflictException App-side UI lock with active job banner
+P-007No way to coordinate after job acceptance without sharing numbers
+CUSTOMER
+WORKER
+HIGH
+THE PROBLEM
+After a quote is accepted, worker needs directions. Customer
+wants an ETA. They have no way to communicate without
+exchanging real phone numbers, which moves the relationship
+off-platform and enables future off-platform jobs that bypass
+Fundi entirely.
+FUNDI'S SOLUTION
+Communication unlock triggered when escrow is funded. MVP:
+Direct Call button (tel: link) + WhatsApp button (wa.me link) —
+solves the airtime vs data problem since many users have data
+but no call credit. Phase 2: Twilio number masking proxy —
+neither party sees the real number, full privacy preserved, call
+logs stored for dispute evidence.
+jobs.communicationUnlocked = true (on escrow funded) Phase 2: Twilio Proxy API
+P-008Skilled workers cannot be found or onboarded if not digitally literate
+WORKER
+CRITICAL · Supply Side
+THE PROBLEM
+Millions of skilled Nigerian tradespeople have no digital
+presence. They rely on word of mouth. Many cannot navigate
+app onboarding flows. Without solving the supply side, the
+platform has nothing to offer customers.
+FUNDI'S SOLUTION
+Two parallel onboarding paths. Tech-savvy workers: full app
+registration with NIN verification and portfolio upload. Non-
+digital workers: WhatsApp Bot that walks them through
+registration entirely via chat messages — no app download, no
+forms, no passwords. Area Aggregators physically assist workers
+and vouch for them. USSD fallback for button-phone users at
+scale.
+WhatsAppModule · registration bot AggregatorsModule · physical onboarding Phase 2: USSD integration
+P-009Workers have no verifiable income record — locked out of financial services
+WORKER
+LONG-TERM MOAT
+THE PROBLEM
+A plumber earning ₦ 300,000/month in cash has no formal
+income record. Banks won't lend to them. They can't get
+insurance. They are permanently excluded from the formal
+financial system despite being economically productive.
+FUNDI'S SOLUTION
+Every job completed through Fundi builds a permanent,
+verifiable income record — job count, monthly earnings,
+consistency, customer satisfaction scores. Phase 2: Fundi offers
+working capital loans to workers based on this transaction
+history. Phase 3: Partner with banks and fintechs who pay for
+access to this creditworthiness data pipeline.
+payments table · worker income history Phase 2: LendingModule Phase 3: Fintech data API
+
+--- page 4 ---
+01 — SYSTEM OVERVIEW
+High-Level Architecture
+Three client surfaces talking to one NestJS monolith behind an API Gateway. Redis handles
+caching and job queues. PostgreSQL is the single source of truth.
+CLIENTS
+📱 Customer App (React Native)
+🔧 Worker App (React Native)
+🖥 Admin Dashboard (Next.js)
+💬 WhatsApp Bot (Twilio)
+↕
+GATEWAY
+🔐 JWT Auth Guard
+🛡 Role Guard (RBAC)
+⚡ Rate Limiter
+📋 Request Validation (class-validator)
+🔌 WebSocket Gateway
+↕
+MODULES
+AuthModule UsersModule WorkersModule JobsModule
+QuotesModule PaymentsModule NotificationsModule
+AggregatorsModule ReviewsModule AdminModule
+UploadModule WhatsAppModule
+↕
+INFRASTRUCTURE
+🐘 PostgreSQL (Prisma)
+⚡ Redis (Cache + BullMQ)
+📁 Cloudinary (Files)
+↕
+
+--- page 5 ---
+EXTERNAL APIS
+💳 Paystack
+🪪 Prembly (NIN)
+🗺 Google Maps
+🔔 Firebase FCM
+💬 WhatsApp Business
+02 — MODULE DESIGN
+NestJS Modules
+Every feature is an isolated, testable module. Each module owns its controller, service, and DTOs.
+Shared utilities live in a CommonModule.
+🔐
+AuthModule
+src/auth/
+POST /auth/register/customer
+POST /auth/register/worker
+POST /auth/login
+POST /auth/refresh
+POST /auth/logout
+POST /auth/verify-otp
+POST /auth/forgot-password
+POST /auth/reset-password
+👤
+UsersModule
+src/users/
+GET /users/me
+PATCH /users/me
+POST /users/me/avatar
+GET /users/me/jobs
+PATCH /users/me/push-token
+DELETE /users/me
+🔧
+WorkersModule
+src/workers/
+GET /workers
+GET /workers/nearby
+GET /workers/:id
+PATCH /workers/me/profile
+PATCH /workers/me/availability
+POST /workers/me/portfolio
+POST /workers/me/verify-nin
+GET /workers/me/earnings
+📋
+JobsModule
+src/jobs/
+POST /jobs
+GET /jobs/:id
+GET /jobs/me/active
+GET /jobs/me/history
+PATCH /jobs/:id/cancel
+PATCH /jobs/:id/complete
+PATCH /jobs/:id/confirm
+POST /jobs/:id/report
+💬
+QuotesModule
+src/quotes/
+POST /jobs/:id/quotes
+GET /jobs/:id/quotes
+POST /quotes/:id/accept
+POST /quotes/:id/decline
+PATCH /quotes/:id
+DELETE /quotes/:id
+💳
+PaymentsModule
+src/payments/
+POST /payments/initiate
+POST /payments/verify/:ref
+POST /payments/webhook
+POST /payments/release/:jobId
+POST /payments/refund/:jobId
+GET /payments/history
+
+--- page 6 ---
+POST /jobs/:id/assessment-report
+PATCH /jobs/:id/assessment-
+report/respond
+POST /jobs/:id/amendment
+PATCH /jobs/:id/amendment/respond
+⭐
+ReviewsModule
+src/reviews/
+POST /jobs/:id/review
+GET /workers/:id/reviews
+GET /reviews/:id
+PATCH /reviews/:id/flag
+🔔
+NotificationsModule
+src/notifications/
+GET /notifications
+PATCH /notifications/:id/read
+PATCH /notifications/read-all
+GET /notifications/preferences
+PATCH /notifications/preferences
+🏘
+AggregatorsModule
+src/aggregators/
+POST /aggregators/apply
+GET /aggregators/me/workers
+GET /aggregators/me/earnings
+POST /aggregators/me/onboard-
+worker
+GET /aggregators/me/dashboard
+🛡
+AdminModule
+src/admin/
+GET /admin/workers/pending
+PATCH /admin/workers/:id/approve
+PATCH /admin/workers/:id/suspend
+GET /admin/disputes
+PATCH /admin/disputes/:id/resolve
+GET /admin/analytics
+📁
+UploadModule
+src/upload/
+POST /upload/image
+POST /upload/document
+DELETE /upload/:publicId
+💬
+WhatsAppModule
+src/whatsapp/
+POST /whatsapp/webhook
+POST /whatsapp/send
+GET /whatsapp/session/:phone
+03 — DATABASE DESIGN
+PostgreSQL Schema
+Prisma schema v2. Every table, every field, every relationship. Updated with Assessment Job
+fields, two new tables (assessment_reports, job_amendments), and updated payments model.
+Gold-highlighted rows are new fields added in v2. Designed for performance with indexes on all
+foreign keys and frequently queried columns.
+
+--- page 7 ---
+users model User
+id String (UUID)
+PK
+email String
+unique
+phone String
+unique
+passwordHash String bcrypt hashed
+firstName String
+lastName String
+avatarUrl String? Cloudinary URL
+role Enum CUSTOMER | WORKER |
+ADMIN | AGGREGATOR
+isVerified Boolean phone OTP verified
+isActive Boolean account not suspended
+pushToken String? Expo / FCM token
+createdAt DateTime auto
+updatedAt DateTime auto
+worker_profilesmodel WorkerProfile
+id String (UUI
+userId String
+nin String
+ninVerified Boolean
+tradeCategory Enum
+bio String?
+yearsExperience Int?
+status Enum
+isAvailable Boolean
+latitude Float?
+longitude Float?
+lga String?
+state String?
+avgRating Float
+totalJobs Int
+isPro Boolean
+paystackRecipientCode String?
+aggregatorId String?
+jobs model Job — v2 (updated)
+id String (UUID)
+PK
+customerId String
+FK → users
+quotes model Quote
+id String (UUI
+jobId String
+
+--- page 8 ---
+workerId String?
+FK →
+worker_profiles
+set on accept
+title String e.g. "Fix leaking kitchen
+pipe"
+description String
+category Enum
+ELECTRICIAN | PLUMBER
+| AC_TECHNICIAN |
+PAINTER |
+GENERATOR_REPAIRER |
+CARPENTER | TILER |
+INTERIOR_DESIGNER
+pricingType Enum FIXED | ASSESSMENT —
+default FIXED
+status Enum
+OPEN | QUOTED |
+ACCEPTED |
+IN_ASSESSMENT |
+IN_PROGRESS |
+COMPLETED |
+CONFIRMED |
+CANCELLED | DISPUTED
+materialsHandling Enum
+CUSTOMER_PROVIDES |
+WORKER_SOURCES —
+mandatory, set at job
+creation
+latitude Float
+index
+longitude Float
+index
+address String
+photos String[]
+Cloudinary URLs —
+symptom photos
+uploaded by customer
+assessmentFeeKobo Int?
+platform-set per trade.
+null if pricingType =
+FIXED
+assessmentFeePaidAt DateTime?
+when assessment fee
+escrow was funded.
+gates worker
+notification
+assessmentFeeReleasedAt DateTime?
+when assessment fee
+paid to worker after
+site visit
+communicationUnlocked Boolean
+default false. set true
+when service escrow is
+funded. unlocks Call +
+WhatsApp buttons
+amendmentCount Int
+default 0. max 1
+allowed. second
+attempt triggers admin
+flag
+scheduledFor DateTime? null = ASAP
+completedAt DateTime? set when worker marks
+done
+workerId String
+serviceFee Int
+materialsEstimate Int?
+materialsHandling Enum
+estimatedDuration String?
+note String?
+status Enum
+createdAt DateTime
+
+--- page 9 ---
+confirmedAt DateTime?
+triggers payment
+release — set by
+customer or auto-
+confirm queue
+expiresAt DateTime auto-cancel if no quote
+accepted within 24hrs
+assessment_reports model AssessmentReport — NEW
+id String (UUID)
+PK
+jobId String
+FK → jobs
+unique
+— one report per job
+workerId String
+FK →
+worker_profiles
+faultDescription String written diagnosis by
+worker
+labourCost Int in kobo — worker's
+labour charge
+partsEstimate Int? in kobo — if worker
+sources parts
+totalQuote Int in kobo — labourCost +
+partsEstimate
+balanceDue Int
+in kobo — totalQuote
+minus
+assessmentFeeKobo
+already paid
+photoEvidence String[]
+Cloudinary URLs —
+photos of diagnosed
+fault
+materialsHandling Enum
+CUSTOMER_PROVIDES |
+WORKER_SOURCES —
+confirmed at report
+stage
+cannotRepair Boolean
+true = appliance beyond
+repair. triggers full
+assessment fee refund
+status Enum
+PENDING | ACCEPTED |
+DECLINED | DISPUTED |
+CANNOT_REPAIR
+workerSubmittedAt DateTime when worker filed the
+report on-site
+customerRespondedAt DateTime? when customer
+accepted/declined/disputed
+expiresAt DateTime
+24hr window for
+customer to respond
+before job auto-closes
+job_amendments
+model
+JobAmendment —
+NEW
+id String (UUI
+jobId String
+workerId String
+reason String
+originalAmount Int
+amendedAmount Int
+difference Int
+photoEvidence String[]
+status PENDING | ACC
+DECLINED | DIS
+workerSubmittedAt DateTime
+customerRespondedAt DateTime?
+adminFlagged Boolean
+
+--- page 10 ---
+id String (UUID)
+PK
+jobId String
+FK → jobs
+customerId String
+FK → users
+workerId String
+FK →
+worker_profiles
+paymentType Enum
+ASSESSMENT_FEE |
+SERVICE_FEE |
+AMENDMENT_TOP_UP
+— one record per
+payment event
+amount Int in kobo
+commissionRate Float
+e.g. 0.12. 0 for
+assessment fee
+payments
+commissionAmount Int in kobo. 0 for
+assessment fee
+workerPayout Int amount - commission
+paystackRef String
+unique Paystack
+reference
+paystackTransferId String? payout transfer ID
+status Enum
+PENDING | IN_ESCROW |
+ASSESSMENT_FEE_HELD
+| RELEASED | REFUNDED
+| FAILED
+paidAt DateTime? escrow funded
+releasedAt DateTime? worker paid out
+reviews model Review
+id String (UUID)
+PK
+jobId String
+FK → jobs
+unique
+reviewerId String
+FK → users
+workerId String
+FK → worker_profiles
+rating Int 1–5 only
+comment String?
+isFlagged Boolean admin review flag
+createdAt DateTime
+
+--- page 11 ---
+aggregators model Aggregator
+id String (UUID)
+PK
+userId String
+FK → users
+unique
+zone String e.g. "Surulere, Lagos"
+tier Enum STREET | LGA | STATE
+commissionRate Float e.g. 0.04 (4%)
+totalWorkers Int cached count
+totalEarned Int in kobo, lifetime
+isActive Boolean
+paystackRecipientCode String? for payouts
+notifications model Notification
+id String (UUID)
+PK
+userId String
+FK → users
+index
+type Enum NEW_QUOTE | JOB_ACCEPTED | PAYMENT_RECEIVED | etc.
+title String
+body String
+data Json? jobId, workerId etc. for deep link
+isRead Boolean default false
+createdAt DateTime
+COMPLETE PRISMA SCHEMA — COPY INTO PRISMA/SCHEMA.PRISMA
+prisma/schema.prisma PRISMA
+// Fundi Platform — Prisma Schema v2.0
+// Run: npx prisma migrate dev --name init
+generator client {
+provider = "prisma-client-js"
+}
+datasource db {
+provider = "postgresql"
+url = env("DATABASE_URL")
+}
+// ── ENUMS ─────────────────────────────────────────
+
+--- page 12 ---
+enum Role {
+CUSTOMER
+WORKER
+ADMIN
+AGGREGATOR
+}
+enum TradeCategory {
+ELECTRICIAN
+PLUMBER
+AC_TECHNICIAN
+PAINTER
+GENERATOR_REPAIRER
+CARPENTER
+TILER
+INTERIOR_DESIGNER
+}
+enum WorkerStatus {
+PENDING // awaiting admin review
+PROBATION // first 3 jobs monitored
+ACTIVE // full standing
+SUSPENDED // flagged or banned
+}
+enum JobPricingType {
+FIXED // worker quotes a price upfront
+ASSESSMENT // unknown fault — inspection required first
+}
+enum JobStatus {
+OPEN // accepting quotes
+QUOTED // at least one quote received
+ACCEPTED // customer accepted a quote, awaiting escrow
+IN_ASSESSMENT // assessment job: worker on site diagnosing
+IN_PROGRESS // escrow funded, work underway
+COMPLETED // worker marked done, awaiting customer confirm
+CONFIRMED // customer confirmed — triggers payout
+CANCELLED // cancelled by either party
+DISPUTED // escalated to Fundi admin
+}
+enum MaterialsHandling {
+CUSTOMER_PROVIDES // customer buys all materials
+WORKER_SOURCES // worker buys, provides receipts
+}
+enum QuoteStatus {
+PENDING
+ACCEPTED
+DECLINED
+WITHDRAWN
+}
+enum PaymentType {
+ASSESSMENT_FEE // paid upfront for assessment jobs
+SERVICE_FEE // main escrow payment
+AMENDMENT_TOP_UP // extra amount from accepted amendment
+}
+enum PaymentStatus {
+PENDING
+ASSESSMENT_FEE_HELD // assessment fee in escrow
+IN_ESCROW // service fee in escrow
+RELEASED // paid out to worker
+REFUNDED
+
+--- page 13 ---
+FAILED
+}
+enum AssessmentReportStatus {
+PENDING // submitted, awaiting customer response
+ACCEPTED // customer confirmed diagnosis, paid balance
+DECLINED // customer walked away
+DISPUTED // customer disputes diagnosis
+CANNOT_REPAIR // worker flagged as beyond repair
+}
+enum AmendmentStatus {
+PENDING
+ACCEPTED
+DECLINED
+DISPUTED
+}
+enum AggregatorTier {
+STREET
+LGA
+STATE
+}
+enum NotificationType {
+NEW_QUOTE
+QUOTE_ACCEPTED
+QUOTE_DECLINED
+JOB_ACCEPTED
+ESCROW_FUNDED
+JOB_COMPLETED
+JOB_CONFIRMED
+PAYMENT_RELEASED
+ASSESSMENT_REPORT_SUBMITTED
+ASSESSMENT_REPORT_ACCEPTED
+AMENDMENT_REQUESTED
+AMENDMENT_ACCEPTED
+AMENDMENT_DECLINED
+NIN_VERIFIED
+ACCOUNT_APPROVED
+ACCOUNT_SUSPENDED
+NEW_REVIEW
+}
+// ── MODELS ────────────────────────────────────────
+model User {
+id String @id @default(uuid())
+email String? @unique
+phone String @unique
+passwordHash String
+firstName String
+lastName String
+avatarUrl String?
+role Role @default(CUSTOMER)
+isVerified Boolean @default(false)
+isActive Boolean @default(true)
+pushToken String?
+createdAt DateTime @default(now())
+updatedAt DateTime @updatedAt
+// Relations
+workerProfile WorkerProfile?
+aggregator Aggregator?
+jobsAsCustomer Job[] @relation("CustomerJobs")
+notifications Notification[]
+
+--- page 14 ---
+reviews Review[]
+}
+model WorkerProfile {
+id String @id @default(uuid())
+userId String @unique
+nin String // AES-256 encrypted
+ninVerified Boolean @default(false)
+tradeCategory TradeCategory
+bio String?
+yearsExperience Int?
+portfolioPhotos String[] // Cloudinary URLs
+status WorkerStatus @default(PENDING)
+isAvailable Boolean @default(false)
+latitude Float?
+longitude Float?
+lga String?
+state String?
+avgRating Float @default(0)
+totalJobs Int @default(0)
+isPro Boolean @default(false)
+paystackRecipientCode String?
+aggregatorId String?
+createdAt DateTime @default(now())
+// Relations
+user User @relation(fields: [userId], references: [id])
+aggregator Aggregator? @relation(fields: [aggregatorId], references: [id])
+jobs Job[] @relation("WorkerJobs")
+quotes Quote[]
+reviews Review[]
+@@index([latitude, longitude])
+@@index([tradeCategory, isAvailable, status])
+}
+model Job {
+id String @id @default(uuid())
+customerId String
+workerId String?
+title String
+description String
+category TradeCategory
+pricingType JobPricingType @default(FIXED)
+status JobStatus @default(OPEN)
+materialsHandling MaterialsHandling
+latitude Float
+longitude Float
+address String
+photos String[] // symptom photos
+assessmentFeeKobo Int? // null if pricingType = FIXED
+assessmentFeePaidAt DateTime? // gates worker notification
+assessmentFeeReleasedAt DateTime? // paid to worker after visit
+communicationUnlocked Boolean @default(false)
+amendmentCount Int @default(0)
+scheduledFor DateTime?
+completedAt DateTime?
+confirmedAt DateTime?
+expiresAt DateTime
+createdAt DateTime @default(now())
+updatedAt DateTime @updatedAt
+// Relations
+customer User @relation("CustomerJobs", fields: [customerId], references: [id])
+worker WorkerProfile? @relation("WorkerJobs", fields: [workerId], references: [id])
+quotes Quote[]
+
+--- page 15 ---
+payment Payment[]
+review Review?
+assessmentReport AssessmentReport?
+amendment JobAmendment?
+@@index([latitude, longitude])
+@@index([customerId, status])
+@@index([workerId, status])
+@@index([category, status])
+}
+model Quote {
+id String @id @default(uuid())
+jobId String
+workerId String
+serviceFee Int // in kobo
+materialsEstimate Int? // in kobo, if WORKER_SOURCES
+materialsHandling MaterialsHandling
+estimatedDuration String?
+note String?
+status QuoteStatus @default(PENDING)
+createdAt DateTime @default(now())
+job Job @relation(fields: [jobId], references: [id])
+worker WorkerProfile @relation(fields: [workerId], references: [id])
+@@unique([jobId, workerId]) // one quote per worker per job
+@@index([jobId, status])
+}
+model AssessmentReport {
+id String @id @default(uuid())
+jobId String @unique
+workerId String
+faultDescription String
+labourCost Int // in kobo
+partsEstimate Int? // in kobo
+totalQuote Int // in kobo
+balanceDue Int // totalQuote - assessmentFeeKobo
+photoEvidence String[] // Cloudinary URLs
+materialsHandling MaterialsHandling
+cannotRepair Boolean @default(false)
+status AssessmentReportStatus @default(PENDING)
+workerSubmittedAt DateTime @default(now())
+customerRespondedAt DateTime?
+expiresAt DateTime // 24hr customer response window
+job Job @relation(fields: [jobId], references: [id])
+worker WorkerProfile @relation(fields: [workerId], references: [id])
+}
+model JobAmendment {
+id String @id @default(uuid())
+jobId String @unique // enforces max 1 per job
+workerId String
+reason String
+originalAmount Int // in kobo
+amendedAmount Int // in kobo
+difference Int // amendedAmount - originalAmount
+photoEvidence String[] // Cloudinary URLs — new fault photos
+status AmendmentStatus @default(PENDING)
+adminFlagged Boolean @default(false)
+workerSubmittedAt DateTime @default(now())
+customerRespondedAt DateTime?
+job Job @relation(fields: [jobId], references: [id])
+
+--- page 16 ---
+worker WorkerProfile @relation(fields: [workerId], references: [id])
+}
+model Payment {
+id String @id @default(uuid())
+jobId String
+customerId String
+workerId String
+paymentType PaymentType
+amount Int // in kobo
+commissionRate Float // 0 for ASSESSMENT_FEE
+commissionAmount Int // in kobo
+workerPayout Int // amount - commissionAmount
+paystackRef String @unique
+paystackTransferId String?
+status PaymentStatus @default(PENDING)
+paidAt DateTime?
+releasedAt DateTime?
+job Job @relation(fields: [jobId], references: [id])
+@@index([jobId, paymentType])
+@@index([customerId])
+@@index([workerId])
+}
+model Review {
+id String @id @default(uuid())
+jobId String @unique
+reviewerId String
+workerId String
+rating Int // 1–5 only, enforced via DTO @Min(1) @Max(5)
+comment String?
+isFlagged Boolean @default(false)
+createdAt DateTime @default(now())
+job Job @relation(fields: [jobId], references: [id])
+reviewer User @relation(fields: [reviewerId], references: [id])
+worker WorkerProfile @relation(fields: [workerId], references: [id])
+@@index([workerId])
+}
+model Aggregator {
+id String @id @default(uuid())
+userId String @unique
+zone String
+tier AggregatorTier
+commissionRate Float // e.g. 0.04
+totalWorkers Int @default(0)
+totalEarned Int @default(0) // lifetime, in kobo
+isActive Boolean @default(true)
+paystackRecipientCode String?
+createdAt DateTime @default(now())
+user User @relation(fields: [userId], references: [id])
+workers WorkerProfile[]
+}
+model Notification {
+id String @id @default(uuid())
+userId String
+type NotificationType
+title String
+body String
+data Json? // jobId, workerId etc. for deep link
+
+--- page 17 ---
+isRead Boolean @default(false)
+createdAt DateTime @default(now())
+user User @relation(fields: [userId], references: [id])
+@@index([userId, isRead])
+@@index([userId, createdAt])
+}
+04 — AUTHENTICATION
+Auth & RBAC
+JWT-based auth with refresh tokens. Role-based access control using NestJS Guards. Four user
+roles with distinct permissions throughout the system.
+JwtAuthGuard
+Validates the Bearer token on every protected route.
+Attaches the decoded user to request.user. Applied globally,
+overridden with @Public() decorator.
+CUSTOMER
+WORKER
+ADMIN
+AGGREGATOR
+RolesGuard
+Checks request.user.role against @Roles() decorator on the
+route. Throws 403 if role does not match. Stacked after
+JwtAuthGuard.
+@Roles(Role.CUSTOMER)
+@Roles(Role.WORKER)
+@Roles(Role.ADMIN)
+WorkerStatusGuard
+For worker-only routes: checks that worker profile status is
+ACTIVE (not PENDING or SUSPENDED). Prevents suspended
+workers from taking jobs.
+WORKER only
+status = ACTIVE
+@Public() Decorator
+Applied to routes that need no authentication — register,
+login, Paystack webhook, WhatsApp webhook. Skips
+JwtAuthGuard entirely.
+No auth required
+src/auth/auth.service.ts — login flow TYPESCRIPT
+// On login: validate credentials, return JWT pair
+async login(dto: LoginDto) {
+const user = await this.prisma.user.findUnique({
+where: { phone: dto.phone },
+});
+if (!user || !(await bcrypt.compare(dto.password, user.passwordHash))) {
+throw new UnauthorizedException('Invalid credentials');
+}
+if (!user.isVerified) {
+throw new ForbiddenException('Phone number not verified');
+}
+const payload = { sub: user.id, role: user.role };
+
+--- page 18 ---
+return {
+accessToken: this.jwt.sign(payload, { expiresIn: '15m' }),
+refreshToken: this.jwt.sign(payload, { expiresIn: '30d' }),
+user: { id: user.id, role: user.role, firstName: user.firstName },
+};
+}
+05 — CORE BUSINESS LOGIC
+Job Flow
+The complete lifecycle of a job from creation to payment release. Every state transition is
+validated server-side and triggers the appropriate notifications and queue jobs.
+📋 Full Job Lifecycle
+CUSTOMER
+POST /jobs — Create Job
+Customer submits job with description, category, location, photos, and materialsHandling preference. Job status set
+to OPEN. System calculates nearby workers using PostGIS or haversine formula.
+status: OPEN → notify nearby workers via FCM + WhatsApp
+WORKER
+POST /jobs/:id/quotes — Submit Quote
+Worker receives push notification. Views job details. Must specify: serviceFee, materialsHandling confirmation,
+estimatedDuration, and an optional note. Multiple workers can quote the same job simultaneously.
+status: OPEN → QUOTED (on first quote)
+CUSTOMER
+POST /quotes/:id/accept — Accept Quote
+Customer reviews all quotes with worker profiles, ratings, and badges visible. Accepts preferred quote. All other
+quotes automatically declined. Job assigned to winning worker.
+status: QUOTED → ACCEPTED → notify worker + decline other quotes
+PAYMENT
+POST /payments/initiate — Fund Escrow
+Immediately after quote acceptance, customer is prompted to pay service fee into escrow. Paystack payment link
+generated. Worker is NOT notified of job start until payment is confirmed via webhook. This prevents workers going
+to site for unpaid jobs.
+Paystack webhook → payment.status: IN_ESCROW → job.status: IN_PROGRESS
+1
+2
+3
+4
+
+--- page 19 ---
+06 — PAYMENT ARCHITECTURE
+Escrow & Payout Logic
+Every kobo is accounted for. Commissions, aggregator cuts, and worker payouts all computed
+and recorded before any transfer is initiated.
+src/payments/payments.service.ts — payout calculation TYPESCRIPT
+async releaseEscrow(jobId: string) {
+const payment = await this.prisma.payment.findUnique({
+where: { jobId },
+include: { job: { include: { worker: { include: { aggregator: true } } } } },
+});
+const commissionAmt = Math.floor(payment.amount * payment.commissionRate);
+const afterCommission = payment.amount - commissionAmt;
+// Aggregator cut (if worker was onboarded via aggregator)
+let aggregatorCut = 0;
+if (payment.job.worker.aggregatorId) {
+const rate = payment.job.worker.aggregator.commissionRate; // e.g. 0.04
+aggregatorCut = Math.floor(afterCommission * rate);
+}
+WORKER
+PATCH /jobs/:id/complete — Mark Complete
+Worker marks job as done. Must upload at least one completion photo as evidence. Customer receives push
+notification to review and confirm. A 48-hour auto-confirm timer starts — if customer does not respond, payment
+auto-releases.
+status: IN_PROGRESS → COMPLETED → 48hr auto-confirm queue starts
+CUSTOMER
+PATCH /jobs/:id/confirm — Confirm Completion
+Customer confirms job is satisfactorily complete. This is the trigger that releases escrow. Customer is then
+prompted to leave a rating and review. If unhappy, customer can open a dispute instead.
+status: COMPLETED → CONFIRMED → trigger payment release
+PAYMENT
+POST /payments/release — Release Escrow
+Triggered by job confirmation. System calculates: workerPayout = amount × (1 - commissionRate). If worker has an
+aggregator: aggregatorCut = workerPayout × aggregatorCommission. Final transfers queued to Paystack transfer API.
+Worker and aggregator notified of payout.
+payment.status: IN_ESCROW → RELEASED → Paystack transfer → worker + aggregator paid
+5
+6
+7
+
+--- page 20 ---
+const workerPayout = afterCommission - aggregatorCut;
+// Initiate Paystack transfer to worker
+await this.paystack.initiateTransfer({
+amount: workerPayout,
+recipient: payment.job.worker.paystackRecipientCode,
+reason: `Fundi Job Payout - ${jobId}`,
+});
+// Initiate Paystack transfer to aggregator if applicable
+if (aggregatorCut > 0) {
+await this.paystack.initiateTransfer({
+amount: aggregatorCut,
+recipient: payment.job.worker.aggregator.paystackRecipientCode,
+reason: `Fundi Aggregator Commission - ${jobId}`,
+});
+}
+// Update payment record
+await this.prisma.payment.update({
+where: { jobId },
+data: {
+status: 'RELEASED',
+commissionAmount: commissionAmt,
+workerPayout: workerPayout,
+releasedAt: new Date(),
+},
+});
+}
+07 — BACKGROUND JOBS
+Redis + BullMQ Queues
+Long-running and deferred tasks run off the main request cycle via BullMQ. Keeps API responses
+fast and ensures reliability for critical operations like payments and notifications.
+notifications.send
+Instant Every notification event Sends FCM push notification + in-app notification record.
+Retries 3× on failure. Handles FCM token expiry gracefully.
+jobs.notify-workers
+Instant Job created
+Queries nearby available workers within radius, sends batch
+FCM notifications and WhatsApp messages. Processes up
+to 50 workers per job.
+jobs.auto-confirm
+48hr Delay
+Worker marks complete
+Delayed 48 hours. If job still in COMPLETED state (not
+CONFIRMED or DISPUTED), auto-confirms and triggers
+
+--- page 21 ---
+escrow release. Protects workers from unresponsive
+customers.
+jobs.auto-expire
+24hr Delay Job created Cancels OPEN jobs with no accepted quote after 24 hours.
+Notifies customer. Helps keep the active job list clean.
+payments.release
+Instant Job confirmed
+Runs escrow release and Paystack transfer initiation off the
+request cycle. Retries with exponential backoff on Paystack
+API failures. Sends payout notifications.
+workers.update-rating
+Instant Review submitted
+Recalculates worker avgRating and totalJobs from database
+aggregate. Caches result in Redis for 1 hour to avoid
+recalculating on every profile view.
+whatsapp.send
+Instant Worker events
+Sends WhatsApp messages to workers via Twilio. Rate-
+limited to comply with WhatsApp Business API limits.
+Queued separately from FCM notifications.
+aggregators.commission
+Daily
+Scheduled: midnight
+Recalculates aggregator totalWorkers and totalEarned.
+Sends daily earnings summary to active aggregators via
+WhatsApp.
+08 — PROJECT STRUCTURE
+Folder Structure
+One NestJS monorepo. Clean module boundaries. Shared utilities in common/. Prisma schema
+and migrations in prisma/.
+fundi-api/ ├── prisma/ │ ├── schema.prisma — all models defined here │ └── migrations/ — auto-generated by
+prisma migrate │ ├── src/ │ ├── main.ts — bootstrap, global pipes, swagger │ ├── app.module.ts — root module,
+imports all feature modules │ │ │ ├── auth/ │ │ ├── auth.module.ts │ │ ├── auth.controller.ts │ │ ├──
+auth.service.ts │ │ ├── guards/ — jwt.guard, roles.guard, worker-status.guard │ │ ├── strategies/ — passport
+jwt strategy │ │ └── dto/ — LoginDto, RegisterDto │ │ │ ├── users/ │ ├── workers/ │ ├── jobs/ │ ├──
+quotes/ │ ├── payments/ │ ├── reviews/ │ ├── notifications/ │ ├── aggregators/ │ ├── upload/ │ ├──
+whatsapp/ │ ├── admin/ │ │ │ └── common/ — shared across all modules │ ├── decorators/ — @Public(), @Roles(),
+@CurrentUser() │ ├── filters/ — global exception filter │ ├── interceptors/ — response transform, logging │ ├──
+pipes/ — global validation pipe │ ├── services/ — prisma.service, redis.service │ └── utils/ — haversine, kobo
+
+--- page 22 ---
+conversion, pagination │ ├── .env — never commit this ├── .env.example — commit this, no secrets ├── nest-
+cli.json ├── tsconfig.json └── package.json
+09 — CONFIGURATION
+Environment Variables
+Every external dependency configured via environment variables. Never hardcode secrets. Use
+NestJS ConfigModule with Joi validation on startup.
+APP & DATABASE
+NODE_ENV
+development | production
+PORT
+3000
+DATABASE_URL
+postgresql://user:pass@host:5432/fundi
+Prisma connection string
+REDIS_URL
+redis://localhost:6379
+BullMQ + caching
+JWT_SECRET
+minimum 64 character random string
+JWT_REFRESH_SECRET
+different 64 character random string
+ENCRYPTION_KEY
+32 char AES-256 key — for NIN encryption
+PAYSTACK
+PAYSTACK_SECRET_KEY
+sk_live_xxxxxxxxxxxx
+PAYSTACK_PUBLIC_KEY
+pk_live_xxxxxxxxxxxx
+PAYSTACK_WEBHOOK_SECRET
+used to verify webhook signatures
+PREMBLY (NIN VERIFICATION)
+PREMBLY_API_KEY
+from Prembly dashboard
+PREMBLY_APP_ID
+from Prembly dashboard
+FIREBASE & NOTIFICATIONS
+FIREBASE_PROJECT_ID
+your Firebase project ID
+FIREBASE_PRIVATE_KEY
+service account private key
+FIREBASE_CLIENT_EMAIL
+service account email
+WHATSAPP / TWILIO
+CLOUDINARY & MAPS
+CLOUDINARY_CLOUD_NAME
+your cloud name
+CLOUDINARY_API_KEY
+from Cloudinary dashboard
+CLOUDINARY_API_SECRET
+from Cloudinary dashboard
+GOOGLE_MAPS_API_KEY
+from Google Cloud Console
+
+--- page 23 ---
+TWILIO_ACCOUNT_SID
+from Twilio console
+TWILIO_AUTH_TOKEN
+from Twilio console
+TWILIO_WHATSAPP_NUMBER
+whatsapp:+14155238886
+COMMISSION CONFIG
+DEFAULT_COMMISSION_RATE
+0.12 (12%)
+JOB_SEARCH_RADIUS_KM
+10 (default worker search radius)
+JOB_AUTO_CONFIRM_HOURS
+48
+10 — ASSESSMENT JOB FLOW
+Unknown Fault Jobs
+Covers ~40% of all repair jobs. Customer knows something is broken but not what. Standard
+quoting is impossible. Two-phase flow with Assessment Fee, formal report, and mutual
+confirmation protects both parties.
+🔍 Assessment Job Lifecycle
+CUSTOMER
+POST /jobs — Create Assessment Job
+Customer selects pricingType: ASSESSMENT. Describes symptoms, uploads photos/video of the appliance. System
+assigns the trade-specific assessment fee from the platform fee table.
+jobs.pricingType = ASSESSMENT · jobs.status = OPEN
+PAYMENT
+Customer Pays Assessment Fee → Escrow
+Customer pays the flat assessment fee upfront (e.g. ₦ 3,500 for AC Technician). This ensures workers are
+compensated for travel and time regardless of whether the job proceeds. Job is not visible to workers until this fee
+is paid.
+payments.status = ASSESSMENT_FEE_HELD · notify nearby workers
+WORKER
+Worker Accepts Visit — Travels to Site
+Worker accepts the assessment visit (not a full job quote yet). They travel to the customer's location, inspect the
+appliance or property, diagnose the fault.
+jobs.status = IN_ASSESSMENT
+WORKER
+POST /jobs/:id/assessment-report — Submit Report
+1
+2
+3
+4
+
+--- page 24 ---
+ASSESSMENT FEE TABLE
+Electrician ₦ 3,000
+AC Technician ₦ 3,500
+Plumber ₦ 2,500
+Generator Repairer ₦ 3,000
+Carpenter ₦ 2,500
+Interior Designer ₦ 10,000
+NEW SCHEMA:
+ASSESSMENT_REPORTS
+id String UUID PK
+jobId String FK unique
+workerId String FK
+faultDescription String
+labourCost Int (kobo)
+partsEstimate Int?
+totalQuote Int (kobo)
+balanceDue Int (kobo)
+photoEvidence String[]
+workerSubmittedAt DateTime
+customerConfirmedAt DateTime?
+status Enum PENDING|ACCEPTED
+|DISPUTED|DECLINED
+|CANNOT_REPAIR
+NEW SCHEMA: JOB_AMENDMENTS
+id String UUID PK
+jobId String FK
+workerId String FK
+reason String
+originalAmount Int (kobo)
+amendedAmount Int (kobo)
+difference Int (kobo)
+photoEvidence String[]
+workerSubmittedAt DateTime
+customerRespondedAt DateTime?
+status Enum PENDING|ACCEPTED
+|DECLINED|DISPUTED
+⚠ Max 1 per job enforced
+src/jobs/jobs.service.ts — assessment job new fields TYPESCRIPT
+// Additional fields on the jobs Prisma model for assessment support
+enum JobPricingType {
+FIXED, // Standard flow — worker quotes a price upfront
+ASSESSMENT // Unknown fault — inspection required before pricing
+}
+Worker submits formal Assessment Report inside the app: fault description, labour cost, parts estimate, total quote,
+photo evidence of fault. Assessment fee is deducted from total automatically. Worker marks if appliance is
+CANNOT_REPAIR.
+assessment_reports record created · assessment fee released to worker
+CUSTOMER
+Customer Reviews Report — 24hr Window
+Customer sees full itemised report with photo evidence. Three options: (A) Accept and pay balance — job continues
+as fixed. (B) Decline — job closes, worker keeps assessment fee. (C) Dispute — escalates to Fundi admin. 24-hour
+response window before job auto-expires.
+assessment_reports.status = ACCEPTED | DECLINED | DISPUTED
+PAYMENT
+Customer Pays Balance → Escrow
+Customer confirms diagnosis and pays (total quote minus assessment fee already paid). Job transitions to standard
+fixed job flow from this point. Worker is notified that escrow is funded and repair can proceed.
+jobs.status = IN_PROGRESS · proceeds as FIXED job flow
+OPTIONAL
+POST /jobs/:id/amendment — Price Amendment (Max 1)
+If worker discovers a deeper fault during repair, they may raise ONE price amendment. Requires: written reason,
+photo evidence, updated cost breakdown. Customer must explicitly accept before any additional payment. Second
+amendment attempt triggers automatic admin review flag on the worker.
+job_amendments table · max 1 per job · both parties confirm
+5
+6
+7
+
+--- page 25 ---
+// New fields added to jobs table
+pricingType JobPricingType // default FIXED
+assessmentFeeKobo Int? // platform-set per trade category
+assessmentFeePaidAt DateTime? // when assessment escrow was funded
+communicationUnlocked Boolean // true when service escrow is funded
+// Guard in QuotesService — prevents quoting on assessment jobs before report accepted
+if (job.pricingType === 'ASSESSMENT') {
+const report = await this.prisma.assessmentReport.findUnique({
+where: { jobId: job.id }
+});
+if (!report || report.status !== 'ACCEPTED') {
+throw new BadRequestException('Assessment must be accepted before job can proceed');
+}
+}
+11 — WORKER AVAILABILITY LOCK
+One Job At A Time
+A worker with an active job in ACCEPTED or IN_PROGRESS status is locked from submitting
+quotes on new jobs. Enforced server-side with a 409 conflict response. Cannot be bypassed
+from the client.
+src/quotes/quotes.service.ts — worker active job lock TYPESCRIPT
+async createQuote(workerId: string, jobId: string, dto: CreateQuoteDto) {
+// 1. Check worker has no active job
+const activeJob = await this.prisma.job.findFirst({
+where: {
+workerId,
+status: { in: ['ACCEPTED', 'IN_PROGRESS', 'IN_ASSESSMENT'] }
+}
+});
+if (activeJob) {
+throw new ConflictException({
+message: 'You have an active job in progress',
+activeJobId: activeJob.id,
+hint: 'Complete or cancel your current job before quoting new ones'
+});
+}
+// 2. Check worker is ACTIVE (not PENDING or SUSPENDED)
+const worker = await this.prisma.workerProfile.findUnique({
+where: { userId: workerId }
+});
+if (worker.status !== 'ACTIVE' && worker.status !== 'PROBATION') {
+throw new ForbiddenException('Worker account is not in active standing');
+
+--- page 26 ---
+}
+// 3. Check job is still OPEN and in the right category
+const job = await this.prisma.job.findUnique({ where: { id: jobId } });
+if (job.status !== 'OPEN' && job.status !== 'QUOTED') {
+throw new BadRequestException('This job is no longer accepting quotes');
+}
+if (job.category !== worker.tradeCategory) {
+throw new BadRequestException('Your trade category does not match this job');
+}
+// 4. Check worker has not already quoted this job
+const existingQuote = await this.prisma.quote.findFirst({
+where: { jobId, workerId, status: 'PENDING' }
+});
+if (existingQuote) {
+throw new ConflictException('You have already submitted a quote for this job');
+}
+// All checks passed — create the quote
+return this.prisma.quote.create({ data: { jobId, workerId, ...dto } });
+}
+APP-SIDE LOCK — WORKER MOBILE UI
+When a worker has an active job, the Browse Jobs screen shows
+a persistent banner at the top linking to the active job. The
+Quote button on all job listings is visually disabled. Tapping it
+shows: "Complete Job #00142 to unlock new quotes."
+This is a UX-level lock only — it does not replace the server-side
+check. A bad actor who bypasses the UI still hits the 409
+Conflict from the API. Both layers must exist. Never trust client-
+side validation alone for business-critical rules.
+12 — COMMUNICATION LAYER
+Call & WhatsApp Integration
+After escrow is funded, both parties can contact each other. MVP uses direct links. Phase 2 adds
+Twilio number masking to protect privacy and keep communication logged for disputes.
+MVP — PHASE 1
+Direct Contact Unlock
+When payment hits escrow, jobs.communicationUnlocked
+is set to true. Both apps reveal two contact buttons. Zero
+additional infrastructure cost. Ships with MVP.
+PHASE 2 — SCALE
+Twilio Number Masking
+Neither party sees the other's real number. Calls route
+through a Twilio proxy number. Full privacy. Call logs stored
+for dispute resolution evidence.
+→Twilio Proxy API creates a session per job
+→Each party gets a masked Fundi number for that job only
+
+--- page 27 ---
+📞Call
+Opens tel:{phone} — uses airtime
+💬WhatsApp
+Opens wa.me/{phone} — uses data only
+★ Solves the Nigerian airtime vs data problem. Many
+users have data bundles but no call credit. WhatsApp
+voice uses ~0.5MB/min.
+→Session expires when job is CONFIRMED or CANCELLED
+→Call duration and timestamps logged to job record
+→Prevents off-platform relationship building
+src/payments/payments.service.ts — unlock communication on escrow funded TYPESCRIPT
+// Called inside the Paystack webhook handler when payment is confirmed
+async onEscrowFunded(jobId: string) {
+await this.prisma.job.update({
+where: { id: jobId },
+data: {
+status: 'IN_PROGRESS',
+communicationUnlocked: true, // ← unlocks contact buttons in app
+}
+});
+// Notify both parties
+await this.notificationsQueue.add('notifications.send', {
+userId: job.customerId,
+title: 'Payment secured',
+body: 'Your payment is in escrow. You can now contact your worker.',
+});
+await this.notificationsQueue.add('notifications.send', {
+userId: job.workerId,
+title: 'Escrow funded — job is live',
+body: 'Payment secured. Head to the job location and get started.',
+});
+}
+13 — WHATSAPP BOT ARCHITECTURE
+Worker Onboarding Bot
+Built exclusively for the worker supply side. Meets workers where they already are — WhatsApp —
+with zero app download required. Handles registration, NIN verification, portfolio upload, job
+notifications, and quote submission entirely via chat.
+WHO IT TARGETS WHAT IT HANDLES
+
+--- page 28 ---
+Skilled tradespeople who:
+• Own a smartphone but use it mainly for WhatsApp + calls
+• Would not complete a 6-screen app onboarding flow
+• Are suspicious of "apps" asking for personal info
+• Don't have reliable data for a background app
+• Are being recruited by an Aggregator in person
+Without this bot, your addressable worker supply is ~20–
+30% of the market. With it, it becomes virtually every
+smartphone-owning tradesperson in Nigeria.
+✓Full worker registration via conversational flow
+✓NIN submission — triggers Prembly API verification
+✓Portfolio photos sent directly in WhatsApp chat
+✓New job notifications with job details
+✓Quote submission by replying with a number
+✓Job status updates — accepted, escrow funded, payout
+sent
+✓Earnings summary on request
+💬 WhatsApp Onboarding Conversation Flow
+BOT → WORKER
+Welcome to Fundi! 👋 I'll help you join our network of
+verified skilled workers.
+Reply with your full nam e to get started.
+WORKER → BOT
+Emeka Okafor
+BOT → WORKER
+What is your trade? Reply with a number:
+1. Electrician
+2. Plumber
+3. AC Technician
+4. Painter
+5. Generator Repairer
+6. Carpenter
+7. Tiler
+8. Interior Designer
+WORKER → BOT
+1
+BOT → WORKER
+Please send your 11-digit N IN (National Identification
+Number). This is required to verify your identity on the
+platform.
+WORKER → BOT
+12345678901
+BOT → WORKER (after Prembly check)
+✅ NIN verified successfully!
+Now send us 2–3 photos of your past work — jobs
+you've completed. These will appear on your profile.
+WORKER → BOT
+[sends 3 photo attachments]
+🎉 You're registered! Your profile is now under review. We'll notify you here once approved (usually within 24 hours).
+Once approved, you'll receive new job alerts directly on WhatsApp.
+src/whatsapp/whatsapp.service.ts — session state machine TYPESCRIPT
+
+--- page 29 ---
+// WhatsApp session states stored in Redis per phone number
+enum BotState {
+IDLE,
+AWAITING_NAME,
+AWAITING_TRADE,
+AWAITING_NIN,
+AWAITING_PORTFOLIO,
+AWAITING_LOCATION,
+REGISTERED,
+ACTIVE_WORKER // receiving job notifications and quoting
+}
+async handleIncoming(from: string, body: string, media?: string[]) {
+// Get session from Redis
+const session = await this.redis.get(`whatsapp:session:${from}`);
+const state: BotState = session?.state ?? BotState.IDLE;
+switch (state) {
+case BotState.IDLE:
+await this.send(from, `Welcome to Fundi! Reply with your full name to get started.`);
+await this.setState(from, BotState.AWAITING_NAME);
+break;
+case BotState.AWAITING_NAME:
+await this.setState(from, BotState.AWAITING_TRADE, { name: body.trim() });
+await this.send(from, `What is your trade?\n1. Electrician\n2. Plumber\n3. AC Technician...`);
+break;
+case BotState.AWAITING_NIN:
+const ninResult = await this.prembly.verifyNIN(body.trim(), from);
+if (ninResult.verified) {
+await this.send(from, ' ✅ NIN verified! Now send 2–3 photos of your past work.');
+await this.setState(from, BotState.AWAITING_PORTFOLIO);
+} else {
+await this.send(from, ' ❌ NIN could not be verified. Please check and try again.');
+}
+break;
+case BotState.AWAITING_PORTFOLIO:
+if (media && media.length > 0) {
+await this.uploadPortfolioPhotos(from, media);
+await this.completeRegistration(from);
+await this.send(from, ' 🎉 You\'re registered and under review! We\'ll notify you here once approved.');
+}
+break;
+}
+}
+fundi SYSTEMS DESIGN v3.0 · SCHEMA COMPLETE · NESTJS + POSTGRESQL · 2026

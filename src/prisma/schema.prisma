@@ -2,12 +2,11 @@
 // Run: npx prisma migrate dev --name init
 
 generator client {
-provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-provider = "postgresql"
-url = env("DATABASE_URL")
+  provider = "postgresql"
 }
 
 // ── ENUMS ─────────────────────────────────────────
@@ -16,6 +15,11 @@ enum Role {
   WORKER
   ADMIN
   AGGREGATOR
+}
+
+enum OtpPurpose {
+  PHONE_VERIFICATION
+  PASSWORD_RESET
 }
 
 enum TradeCategory {
@@ -142,6 +146,36 @@ model User {
   jobsAsCustomer Job[]          @relation("CustomerJobs")
   notifications  Notification[]
   reviews        Review[]
+  refreshTokens  RefreshToken[]
+  otpCodes       OtpCode[]
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model OtpCode {
+  id         String     @id @default(uuid())
+  userId     String
+  codeHash   String
+  purpose    OtpPurpose
+  expiresAt  DateTime
+  consumedAt DateTime?
+  attempts   Int        @default(0)
+  createdAt  DateTime   @default(now())
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, consumedAt])
+  @@index([expiresAt])
 }
 
 model WorkerProfile {
@@ -171,6 +205,8 @@ model WorkerProfile {
   jobs        Job[]       @relation("WorkerJobs")
   quotes      Quote[]
   reviews     Review[]
+  assessmentReports AssessmentReport[]
+  jobAmendments     JobAmendment[]
   @@index([latitude, longitude])
   @@index([tradeCategory, isAvailable, status])
 }
